@@ -41,7 +41,16 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
+    // Écouteurs d'événements pour le verrouillage/déverrouillage par le Preloader
+    const handleStop = () => lenis.stop();
+    const handleStart = () => lenis.start();
+
+    window.addEventListener("lenis:stop", handleStop);
+    window.addEventListener("lenis:start", handleStart);
+
     return () => {
+      window.removeEventListener("lenis:stop", handleStop);
+      window.removeEventListener("lenis:start", handleStart);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       lenisRef.current = null;

@@ -92,8 +92,25 @@ const dishes: Dish[] = [
 export default function MenuWebGL() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
   const sectionRef = useRef<HTMLElement>(null);
   const menuContainerRef = useRef<HTMLDivElement>(null);
+
+  // IntersectionObserver pour n'exécuter Three.js que lorsque la section est dans ou proche de la vue
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { rootMargin: "350px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -137,11 +154,13 @@ export default function MenuWebGL() {
             aria-hidden="true"
           />
 
-          {/* Rendu WebGL de l'image distordue */}
+          {/* Rendu WebGL de l'image distordue avec pause hors écran et préchargement */}
           <div className="w-full h-full rounded-t-full overflow-hidden shadow-[0_30px_70px_rgba(27,59,43,0.18)]">
             <Scene
               activeImageUrl={dishes[activeIndex].image}
+              allImageUrls={dishes.map((d) => d.image)}
               isHovered={isHovered}
+              isVisible={isVisible}
             />
           </div>
 
