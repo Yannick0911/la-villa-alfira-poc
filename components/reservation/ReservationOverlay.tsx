@@ -68,13 +68,16 @@ export default function ReservationOverlay() {
     const card = cardRef.current;
     if (!overlay || !card) return;
 
+    // Réinitialiser la position de défilement au sommet à chaque ouverture
+    overlay.scrollTop = 0;
+
     const tl = gsap.timeline();
-    tl.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" })
+    tl.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" })
       .fromTo(
         card,
-        { y: 50, scale: 0.95, opacity: 0 },
-        { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" },
-        "-=0.2"
+        { y: 35, scale: 0.97, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" },
+        "-=0.15"
       );
 
     return () => {
@@ -140,8 +143,8 @@ export default function ReservationOverlay() {
       },
     });
 
-    tl.to(card, { y: 30, scale: 0.95, opacity: 0, duration: 0.35, ease: "power2.in" })
-      .to(overlay, { opacity: 0, duration: 0.25 }, "-=0.15");
+    tl.to(card, { y: 25, scale: 0.97, opacity: 0, duration: 0.3, ease: "power2.in" })
+      .to(overlay, { opacity: 0, duration: 0.2 }, "-=0.1");
   };
 
   // Soumission avec animation d'implosion magnétique
@@ -169,20 +172,22 @@ export default function ReservationOverlay() {
   return (
     <div
       ref={overlayRef}
+      data-lenis-prevent="true"
       role="dialog"
       aria-modal="true"
       aria-label="Portail de Réservation La Villa Alfira"
-      className="fixed inset-0 z-[99999] bg-[#0A1610]/85 backdrop-blur-2xl overflow-y-auto flex items-center justify-center p-4 sm:p-6 lg:p-10 select-none"
+      className="fixed inset-0 z-[99999] bg-[#0A1610]/92 backdrop-blur-md overflow-y-auto overscroll-contain overlay-scroll p-3 sm:p-6 lg:p-8 flex justify-center items-start"
+      style={{ WebkitOverflowScrolling: "touch" }}
     >
       {/* Texture d'ambiance minérale */}
       <div
-        className="pointer-events-none fixed inset-0 bg-organic-noise opacity-30 mix-blend-overlay"
+        className="pointer-events-none fixed inset-0 bg-organic-noise opacity-20 transform-gpu"
         aria-hidden="true"
       />
 
       <div
         ref={cardRef}
-        className="relative w-full max-w-4xl bg-[#12271C] text-[#F9F8F5] border border-[#D4AF37]/35 rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.65)] overflow-hidden my-auto"
+        className="relative w-full max-w-4xl bg-[#12271C] text-[#F9F8F5] border border-[#D4AF37]/35 rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.7)] my-3 sm:my-6 md:my-8 overflow-hidden"
       >
         {/* Liseré d'or architectural en haut */}
         <div className="h-1 bg-gradient-to-r from-[#D4AF37]/20 via-[#D4AF37] to-[#D4AF37]/20" />
@@ -191,10 +196,10 @@ export default function ReservationOverlay() {
         <button
           type="button"
           onClick={handleClose}
-          className="group absolute top-5 right-5 sm:top-6 sm:right-6 w-10 h-10 rounded-full border border-[#D4AF37]/35 bg-[#1B3B2B]/40 hover:bg-[#D4AF37] hover:text-[#12271C] transition-all duration-300 flex items-center justify-center text-[#D4AF37] z-20 focus:outline-none"
+          className="group absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#D4AF37]/35 bg-[#1B3B2B]/40 hover:bg-[#D4AF37] hover:text-[#12271C] transition-all duration-300 flex items-center justify-center text-[#D4AF37] z-20 focus:outline-none"
           aria-label="Fermer la fenêtre de réservation"
         >
-          <span className="text-lg transition-transform duration-300 group-hover:rotate-90">
+          <span className="text-base sm:text-lg transition-transform duration-300 group-hover:rotate-90">
             ✕
           </span>
         </button>
@@ -263,10 +268,10 @@ export default function ReservationOverlay() {
           </div>
         ) : (
           /* Formulaire immersif de réservation */
-          <form onSubmit={handleConfirm} className="p-6 sm:p-10 lg:p-12 flex flex-col gap-8">
+          <form onSubmit={handleConfirm} className="p-5 sm:p-7 lg:p-9 flex flex-col gap-5 sm:gap-6">
             {/* En-tête éditorial */}
             <div className="pr-12">
-              <div className="inline-flex items-center gap-2 mb-2">
+              <div className="inline-flex items-center gap-2 mb-1.5">
                 <span className="w-5 h-[1px] bg-[#D4AF37]" />
                 <span className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-[#D4AF37] font-sans font-medium">
                   Votre Table d&apos;Auteur
@@ -279,10 +284,10 @@ export default function ReservationOverlay() {
 
             {/* 1. Sélection de l'Ambiance / Expérience */}
             <div>
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium block mb-3">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium block mb-2">
                 Cadre de l&apos;Expérience
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {experiences.map((exp) => {
                   const isSelected = selectedExperience === exp.id;
                   return (
@@ -290,7 +295,7 @@ export default function ReservationOverlay() {
                       key={exp.id}
                       type="button"
                       onClick={() => setSelectedExperience(exp.id)}
-                      className={`p-3.5 rounded-lg border text-left transition-all duration-300 focus:outline-none ${
+                      className={`p-3 rounded-lg border text-left transition-all duration-300 focus:outline-none ${
                         isSelected
                           ? "bg-[#D4AF37]/15 border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.2)]"
                           : "bg-[#1B3B2B]/30 border-[#D4AF37]/20 hover:border-[#D4AF37]/50"
@@ -313,9 +318,9 @@ export default function ReservationOverlay() {
             </div>
 
             {/* 2. Double colonne : Sélecteur Géométrique (Gauche) & Calendrier (Droite) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
               {/* Colonne Roue Géométrique SVG (5 cols) */}
-              <div className="lg:col-span-5 flex justify-center border-b lg:border-b-0 lg:border-r border-[#D4AF37]/20 pb-8 lg:pb-0 lg:pr-8">
+              <div className="lg:col-span-5 flex justify-center border-b lg:border-b-0 lg:border-r border-[#D4AF37]/20 pb-6 lg:pb-0 lg:pr-6">
                 <GuestSelector value={guestCount} onChange={setGuestCount} />
               </div>
 
@@ -331,11 +336,11 @@ export default function ReservationOverlay() {
             </div>
 
             {/* 3. Coordonnées & Demandes particulières */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#D4AF37]/20">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3 border-t border-[#D4AF37]/20">
               <div>
                 <label
                   htmlFor="client-name"
-                  className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium block mb-1.5"
+                  className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium block mb-1"
                 >
                   Nom & Prénom *
                 </label>
@@ -346,14 +351,14 @@ export default function ReservationOverlay() {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Ex: Kouamé Koffi"
-                  className="w-full bg-[#1B3B2B]/40 border border-[#D4AF37]/25 rounded-lg px-4 py-2.5 text-xs text-[#F9F8F5] placeholder-[#F9F8F5]/30 focus:border-[#D4AF37] focus:outline-none transition-colors"
+                  className="w-full bg-[#1B3B2B]/40 border border-[#D4AF37]/25 rounded-lg px-3.5 py-2 text-xs text-[#F9F8F5] placeholder-[#F9F8F5]/30 focus:border-[#D4AF37] focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="client-phone"
-                  className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium block mb-1.5"
+                  className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium block mb-1"
                 >
                   Téléphone / WhatsApp *
                 </label>
@@ -364,14 +369,14 @@ export default function ReservationOverlay() {
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="+225 07 00 00 00 00"
-                  className="w-full bg-[#1B3B2B]/40 border border-[#D4AF37]/25 rounded-lg px-4 py-2.5 text-xs text-[#F9F8F5] placeholder-[#F9F8F5]/30 focus:border-[#D4AF37] focus:outline-none transition-colors"
+                  className="w-full bg-[#1B3B2B]/40 border border-[#D4AF37]/25 rounded-lg px-3.5 py-2 text-xs text-[#F9F8F5] placeholder-[#F9F8F5]/30 focus:border-[#D4AF37] focus:outline-none transition-colors"
                 />
               </div>
 
               <div className="sm:col-span-2">
                 <label
                   htmlFor="special-notes"
-                  className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium block mb-1.5"
+                  className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium block mb-1"
                 >
                   Régimes Spécifiques ou Célébration (Optionnel)
                 </label>
@@ -381,13 +386,13 @@ export default function ReservationOverlay() {
                   value={specialNotes}
                   onChange={(e) => setSpecialNotes(e.target.value)}
                   placeholder="Ex: Végétarien, Anniversaire, Accord mets & vins rares..."
-                  className="w-full bg-[#1B3B2B]/40 border border-[#D4AF37]/25 rounded-lg px-4 py-2.5 text-xs text-[#F9F8F5] placeholder-[#F9F8F5]/30 focus:border-[#D4AF37] focus:outline-none transition-colors"
+                  className="w-full bg-[#1B3B2B]/40 border border-[#D4AF37]/25 rounded-lg px-3.5 py-2 text-xs text-[#F9F8F5] placeholder-[#F9F8F5]/30 focus:border-[#D4AF37] focus:outline-none transition-colors"
                 />
               </div>
             </div>
 
             {/* 4. Bouton de validation avec effet magnétique et implosion */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#D4AF37]/20">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3.5 border-t border-[#D4AF37]/20">
               <span className="text-[10px] text-[#F9F8F5]/60 font-sans tracking-wide text-center sm:text-left">
                 Confirmation immédiate • Annulation sans frais jusqu&apos;à 6h avant le service
               </span>
@@ -395,7 +400,7 @@ export default function ReservationOverlay() {
               <button
                 ref={magneticBtnRef}
                 type="submit"
-                className="relative group w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#D4AF37] text-[#12271C] text-xs font-sans uppercase tracking-[0.25em] font-semibold hover:bg-[#E5C158] transition-all duration-300 shadow-[0_6px_25px_rgba(212,175,55,0.35)] flex items-center justify-center gap-3 overflow-hidden cursor-pointer"
+                className="relative group w-full sm:w-auto px-8 py-3 rounded-full bg-[#D4AF37] text-[#12271C] text-xs font-sans uppercase tracking-[0.25em] font-semibold hover:bg-[#E5C158] transition-all duration-300 shadow-[0_6px_25px_rgba(212,175,55,0.35)] flex items-center justify-center gap-3 overflow-hidden cursor-pointer"
               >
                 <span>Confirmer l&apos;Expérience</span>
                 <span className="text-base leading-none transition-transform duration-300 group-hover:translate-x-1">

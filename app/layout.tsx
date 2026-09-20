@@ -43,9 +43,9 @@ export default function RootLayout({
         {/* Curseur personnalisé Awwwards avec physique GSAP */}
         <CustomCursor />
 
-        {/* Calque de texture organique minérale tactile */}
+        {/* Calque de texture organique minérale tactile avec accélération GPU */}
         <div
-          className="pointer-events-none fixed inset-0 z-30 bg-organic-noise opacity-35 mix-blend-multiply"
+          className="pointer-events-none fixed inset-0 z-30 bg-organic-noise opacity-25 mix-blend-multiply transform-gpu"
           aria-hidden="true"
         />
 

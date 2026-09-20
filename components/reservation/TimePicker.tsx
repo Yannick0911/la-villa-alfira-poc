@@ -78,10 +78,10 @@ export default function TimePicker({
   };
 
   return (
-    <div className="flex flex-col gap-6 select-none w-full">
+    <div className="flex flex-col gap-4 sm:gap-5 select-none w-full">
       {/* 1. Sélecteur horizontal de dates */}
       <div>
-        <div className="flex items-center justify-between mb-3 px-1">
+        <div className="flex items-center justify-between mb-2.5 px-1">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium">
             Date de l&apos;Expérience
           </span>
@@ -89,7 +89,7 @@ export default function TimePicker({
             <button
               type="button"
               onClick={() => scrollDates("left")}
-              className="w-7 h-7 rounded-full bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37] hover:text-[#12271C] transition-colors duration-200 flex items-center justify-center text-xs"
+              className="w-6 h-6 rounded-full bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37] hover:text-[#12271C] transition-colors duration-200 flex items-center justify-center text-xs"
               aria-label="Dates précédentes"
             >
               ←
@@ -97,7 +97,7 @@ export default function TimePicker({
             <button
               type="button"
               onClick={() => scrollDates("right")}
-              className="w-7 h-7 rounded-full bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37] hover:text-[#12271C] transition-colors duration-200 flex items-center justify-center text-xs"
+              className="w-6 h-6 rounded-full bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37] hover:text-[#12271C] transition-colors duration-200 flex items-center justify-center text-xs"
               aria-label="Dates suivantes"
             >
               →
@@ -107,7 +107,7 @@ export default function TimePicker({
 
         <div
           ref={scrollRef}
-          className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none scroll-smooth px-1"
+          className="flex items-center gap-2 overflow-x-auto pb-1.5 scrollbar-none scroll-smooth px-1"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {days.map((item) => {
@@ -117,15 +117,15 @@ export default function TimePicker({
               return (
                 <div
                   key={item.dateStr}
-                  className="flex-shrink-0 w-16 sm:w-20 py-3 rounded-lg bg-[#1B3B2B]/20 border border-[#D4AF37]/10 flex flex-col items-center justify-center opacity-40 cursor-not-allowed"
+                  className="flex-shrink-0 w-14 sm:w-16 py-2 sm:py-2.5 rounded-lg bg-[#1B3B2B]/20 border border-[#D4AF37]/10 flex flex-col items-center justify-center opacity-40 cursor-not-allowed"
                 >
-                  <span className="text-[9px] font-sans tracking-wider text-[#F9F8F5]/50">
+                  <span className="text-[8px] sm:text-[9px] font-sans tracking-wider text-[#F9F8F5]/50">
                     {item.dayName}
                   </span>
-                  <span className="font-serif text-lg text-[#F9F8F5]/50 my-0.5">
+                  <span className="font-serif text-base sm:text-lg text-[#F9F8F5]/50 my-0.5">
                     {item.dayNum}
                   </span>
-                  <span className="text-[8px] uppercase tracking-widest text-[#D4AF37]/40">
+                  <span className="text-[7px] sm:text-[8px] uppercase tracking-widest text-[#D4AF37]/40">
                     Fermé
                   </span>
                 </div>
@@ -137,23 +137,23 @@ export default function TimePicker({
                 key={item.dateStr}
                 type="button"
                 onClick={() => onDateChange(item.dateStr)}
-                className={`flex-shrink-0 w-16 sm:w-20 py-3 rounded-lg border transition-all duration-300 flex flex-col items-center justify-center focus:outline-none ${
+                className={`flex-shrink-0 w-14 sm:w-16 py-2 sm:py-2.5 rounded-lg border transition-all duration-300 flex flex-col items-center justify-center focus:outline-none ${
                   isSelected
-                    ? "bg-[#D4AF37] text-[#12271C] border-[#D4AF37] shadow-[0_4px_18px_rgba(212,175,55,0.35)] scale-105 font-medium"
+                    ? "bg-[#D4AF37] text-[#12271C] border-[#D4AF37] shadow-[0_4px_16px_rgba(212,175,55,0.35)] scale-105 font-medium"
                     : "bg-[#1B3B2B]/50 text-[#F9F8F5]/80 border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:bg-[#1B3B2B]/90"
                 }`}
               >
                 <span
-                  className={`text-[9px] font-sans tracking-wider uppercase ${
+                  className={`text-[8px] sm:text-[9px] font-sans tracking-wider uppercase ${
                     isSelected ? "text-[#12271C]" : "text-[#D4AF37]"
                   }`}
                 >
                   {item.dayName}
                 </span>
-                <span className="font-serif text-xl sm:text-2xl leading-none my-1">
+                <span className="font-serif text-lg sm:text-xl leading-none my-0.5">
                   {item.dayNum}
                 </span>
-                <span className="text-[8px] uppercase tracking-wider opacity-80">
+                <span className="text-[7px] sm:text-[8px] uppercase tracking-wider opacity-80">
                   {item.monthName}
                 </span>
               </button>
@@ -164,22 +164,22 @@ export default function TimePicker({
 
       {/* 2. Grille des créneaux horaires */}
       <div>
-        <div className="mb-3 px-1">
+        <div className="mb-2 px-1">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-sans font-medium">
             Heure du Service
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* Service Déjeuner */}
-          <div className="bg-[#1B3B2B]/35 border border-[#D4AF37]/20 rounded-lg p-3 sm:p-4">
-            <div className="flex items-center gap-2 mb-2.5">
+          <div className="bg-[#1B3B2B]/35 border border-[#D4AF37]/20 rounded-lg p-2.5 sm:p-3">
+            <div className="flex items-center gap-1.5 mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#F9F8F5]/80 font-sans">
+              <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#F9F8F5]/80 font-sans">
                 Déjeuner (Midi)
               </span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {lunchSlots.map((time) => {
                 const isSelected = selectedTime === time;
                 return (
@@ -187,7 +187,7 @@ export default function TimePicker({
                     key={time}
                     type="button"
                     onClick={() => onTimeChange(time)}
-                    className={`flex-1 min-w-[65px] py-2 px-2.5 rounded text-xs font-sans transition-all duration-200 text-center ${
+                    className={`flex-1 min-w-[58px] py-1.5 px-2 rounded text-xs font-sans transition-all duration-200 text-center ${
                       isSelected
                         ? "bg-[#D4AF37] text-[#12271C] font-semibold shadow-[0_0_12px_rgba(212,175,55,0.4)]"
                         : "bg-[#12271C] text-[#F9F8F5]/80 hover:bg-[#D4AF37]/20 hover:text-[#D4AF37] border border-[#D4AF37]/20"
@@ -201,14 +201,14 @@ export default function TimePicker({
           </div>
 
           {/* Service Dîner */}
-          <div className="bg-[#1B3B2B]/35 border border-[#D4AF37]/20 rounded-lg p-3 sm:p-4">
-            <div className="flex items-center gap-2 mb-2.5">
+          <div className="bg-[#1B3B2B]/35 border border-[#D4AF37]/20 rounded-lg p-2.5 sm:p-3">
+            <div className="flex items-center gap-1.5 mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#F9F8F5]/80 font-sans">
+              <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#F9F8F5]/80 font-sans">
                 Dîner (Soir)
               </span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {dinnerSlots.map((time) => {
                 const isSelected = selectedTime === time;
                 return (
@@ -216,7 +216,7 @@ export default function TimePicker({
                     key={time}
                     type="button"
                     onClick={() => onTimeChange(time)}
-                    className={`flex-1 min-w-[65px] py-2 px-2.5 rounded text-xs font-sans transition-all duration-200 text-center ${
+                    className={`flex-1 min-w-[58px] py-1.5 px-2 rounded text-xs font-sans transition-all duration-200 text-center ${
                       isSelected
                         ? "bg-[#D4AF37] text-[#12271C] font-semibold shadow-[0_0_12px_rgba(212,175,55,0.4)]"
                         : "bg-[#12271C] text-[#F9F8F5]/80 hover:bg-[#D4AF37]/20 hover:text-[#D4AF37] border border-[#D4AF37]/20"

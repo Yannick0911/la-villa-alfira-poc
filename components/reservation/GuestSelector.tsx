@@ -111,7 +111,7 @@ export default function GuestSelector({ value, onChange }: GuestSelectorProps) {
       </div>
 
       {/* Roue géométrique SVG animée */}
-      <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+      <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
         <svg
           viewBox="0 0 260 260"
           className="w-full h-full filter drop-shadow-[0_8px_20px_rgba(212,175,55,0.15)]"
@@ -144,18 +144,18 @@ export default function GuestSelector({ value, onChange }: GuestSelectorProps) {
         </svg>
 
         {/* Noyau central émeraude affichant le nombre de personnes */}
-        <div className="absolute inset-0 m-auto w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#12271C] border border-[#D4AF37]/50 shadow-[0_4px_24px_rgba(0,0,0,0.4)] flex flex-col items-center justify-center pointer-events-none">
-          <span className="guest-count-number font-serif text-3xl sm:text-4xl text-[#F9F8F5] font-normal leading-none">
+        <div className="absolute inset-0 m-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#12271C] border border-[#D4AF37]/50 shadow-[0_4px_24px_rgba(0,0,0,0.4)] flex flex-col items-center justify-center pointer-events-none">
+          <span className="guest-count-number font-serif text-2xl sm:text-3xl text-[#F9F8F5] font-normal leading-none">
             {value}
           </span>
-          <span className="text-[9px] uppercase tracking-[0.22em] text-[#D4AF37] font-sans mt-1.5">
+          <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.22em] text-[#D4AF37] font-sans mt-1">
             {value === 1 ? "Personne" : "Personnes"}
           </span>
         </div>
       </div>
 
       {/* Sélecteur de boutons rapides (1 à 8) */}
-      <div className="flex items-center gap-1.5 sm:gap-2 mt-5">
+      <div className="flex items-center gap-1.5 sm:gap-2 mt-3.5">
         {Array.from({ length: 8 }, (_, i) => i + 1).map((num) => {
           const isSelected = num === value;
           return (

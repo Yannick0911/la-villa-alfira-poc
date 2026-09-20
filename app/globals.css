@@ -30,7 +30,34 @@ body {
   *, *::before, *::after {
     cursor: none !important;
   }
+  input, textarea, select {
+    cursor: text !important;
+  }
 }
+
+/* Scrollbar luxueuse pour l'overlay de réservation */
+.overlay-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.4) rgba(18, 39, 28, 0.5);
+}
+
+.overlay-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.overlay-scroll::-webkit-scrollbar-track {
+  background: rgba(18, 39, 28, 0.5);
+}
+
+.overlay-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.4);
+  border-radius: 9999px;
+}
+
+.overlay-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.75);
+}
+
 
 /* Organic mineral noise texture */
 .bg-organic-noise {

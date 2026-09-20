@@ -67,10 +67,11 @@
   - Canvas R3F haute performance en arrière-plan architectural en arche dorée avec distorsion liquide GLSL.
   - Survol instantané sans freeze grâce au préchargement des textures et pause GPU automatique hors écran.
 - **Moteur de Réservation Immersif (`components/reservation/`)** :
-  - Overlay plein écran déclenché par le Header et tous les points d'appel du site.
-  - Sélection géométrique dynamique des convives (1 à 8 personnes) avec trigonométrie SVG.
-  - Calendrier horizontal et sélection des services Déjeuner/Dîner.
-  - Bouton magnétique avec animation d'implosion et confirmation immédiate.
+  - Overlay plein écran déclenché par le Header et tous les points d'appel du site (`data-lenis-prevent` pour défilement natif sans blocage).
+  - Sélection géométrique dynamique des convives (1 à 8 personnes) avec trigonométrie SVG et proportions harmonisées.
+  - Calendrier horizontal et sélection des services Déjeuner/Dîner compactés pour écrans d'ordinateurs portables.
+  - Bouton magnétique avec animation d'implosion et confirmation immédiate, accessible sans coupure basse.
+  - Curseur d'orfèvre rehaussé à `z-[100000]` au-dessus de l'overlay, sans friction, avec transition fluide vers le curseur texte natif sur les champs de saisie.
 - **Validation technique** :
   - `npm run lint` : 0 avertissement, 0 erreur.
   - Code TypeScript strict sans `any`.
@@ -78,7 +79,7 @@
 
 ## En cours
 
-- En attente de la validation visuelle par l'utilisateur du Moteur de Réservation Ultra-Premium (GuestSelector géométrique, TimePicker et bouton magnétique).
+- En attente de la validation visuelle par l'utilisateur du Moteur de Réservation Ultra-Premium corrigé (visibilité totale de la souris, défilement complet et réactivité optimale).
 
 ## Bloquant / en attente d'une décision utilisateur
 
@@ -87,10 +88,7 @@
 
 ## Dernière session
 
-- Création du store d'état global `store/reservationStore.ts` via Zustand.
-- Création du composant `components/reservation/GuestSelector.tsx` (trigonométrie SVG, division en parts équitables et animation élastique GSAP).
-- Création du composant `components/reservation/TimePicker.tsx` (slider horizontal 14 jours et créneaux Déjeuner / Dîner).
-- Création du portail `components/reservation/ReservationOverlay.tsx` (portail plein écran z-99999, bouton magnétique, implosion et écran VIP de confirmation).
-- Connexion bidirectionnelle avec le bouton "Réserver" de `Header.tsx` et écouteur global des ancres de réservation.
-- Intégration en racine dans `app/layout.tsx`.
-- Vérification TypeScript et ESLint sans faute.
+- **Correction disparition curseur** : Élévation de `CustomCursor` à `z-[100000]` (supérieur à `ReservationOverlay` `z-[99999]`), suppression du re-render React intempestif sur `mousemove`, et activation du curseur texte natif sur les `input/textarea`.
+- **Correction coupure basse & défilement overlay** : Ajout de `data-lenis-prevent="true"`, passage de flexbox `items-center` à `items-start`, ajout de marges dynamiques et d'une scrollbar stylisée or champagne (`.overlay-scroll`).
+- **Optimisation de la fluidité globale (FPS)** : Allègement du `backdrop-blur-2xl` à `backdrop-blur-md`, accélération matérielle GPU (`transform-gpu`) sur le calque de bruit SVG, suppression du `backdrop-blur` sur l'anneau du curseur en mouvement.
+- Lint propre et serveur opérationnel sur `http://localhost:3002`.
