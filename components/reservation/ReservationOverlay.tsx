@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import gsap from "gsap";
 import { useReservationStore } from "@/store/reservationStore";
 import GuestSelector from "./GuestSelector";
@@ -32,6 +32,14 @@ const experiences: ExperienceOption[] = [
   },
 ];
 
+// SVG Path definitions for Morphing Curtain ("Effet Drap")
+// Command count and structure must match exactly for seamless numeric interpolation
+const PATH_BOTTOM_FLAT = "M 0,100 Q 50,100 100,100 L 100,100 Q 50,100 0,100 Z";
+const PATH_RISE_CURVE  = "M 0,100 Q 50,100 100,100 L 100,25 Q 50,-25 0,25 Z";
+const PATH_FULL_SCREEN = "M 0,100 Q 50,100 100,100 L 100,0 Q 50,0 0,0 Z";
+const PATH_EXIT_CURVE  = "M 0,75 Q 50,-20 100,75 L 100,0 Q 50,0 0,0 Z";
+const PATH_TOP_FLAT    = "M 0,0 Q 50,0 100,0 L 100,0 Q 50,0 0,0 Z";
+
 export default function ReservationOverlay() {
   const {
     isOpen,
@@ -54,10 +62,64 @@ export default function ReservationOverlay() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const magneticBtnRef = useRef<HTMLButtonElement>(null);
+  const curtainPathRef = useRef<SVGPathElement>(null);
+  const isClosingRef = useRef(false);
 
-  // Verrouillage du scroll et animations GSAP d'apparition à l'ouverture
+  // Fermeture animée avec morphing de sortie du rideau vers le haut
+  const handleClose = useCallback(() => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
+
+    const card = cardRef.current;
+    const curtainPath = curtainPathRef.current;
+
+    const cleanup = () => {
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("lenis:start"));
+        document.body.style.overflow = "";
+      }
+      isClosingRef.current = false;
+      closeReservation();
+      setIsSubmitted(false);
+    };
+
+    if (!card || !curtainPath) {
+      cleanup();
+      return;
+    }
+
+    const tl = gsap.timeline({
+      onComplete: cleanup,
+    });
+
+    // Disparition de la carte puis retrait fluide du drap vers le haut
+    tl.to(card, {
+      y: 20,
+      scale: 0.97,
+      opacity: 0,
+      duration: 0.25,
+      ease: "power2.in",
+    })
+      .to(
+        curtainPath,
+        {
+          attr: { d: PATH_EXIT_CURVE },
+          duration: 0.36,
+          ease: "power2.in",
+        },
+        "-=0.08"
+      )
+      .to(curtainPath, {
+        attr: { d: PATH_TOP_FLAT },
+        duration: 0.3,
+        ease: "power3.out",
+      });
+  }, [closeReservation]);
+
+  // Verrouillage du scroll et animation "Effet Drap" (SVG Morph) à l'ouverture
   useEffect(() => {
     if (!isOpen) return;
+    isClosingRef.current = false;
 
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("lenis:stop"));
@@ -66,24 +128,60 @@ export default function ReservationOverlay() {
 
     const overlay = overlayRef.current;
     const card = cardRef.current;
-    if (!overlay || !card) return;
+    const curtainPath = curtainPathRef.current;
+    if (!overlay || !card || !curtainPath) return;
 
     // Réinitialiser la position de défilement au sommet à chaque ouverture
     overlay.scrollTop = 0;
 
+    // Initialiser les positions du rideau et de la carte
+    gsap.set(curtainPath, { attr: { d: PATH_BOTTOM_FLAT } });
+    gsap.set(card, { y: 40, scale: 0.96, opacity: 0 });
+
     const tl = gsap.timeline();
-    tl.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" })
-      .fromTo(
+
+    // 1. Déploiement du rideau organique du bas vers le haut
+    tl.to(curtainPath, {
+      attr: { d: PATH_RISE_CURVE },
+      duration: 0.42,
+      ease: "power2.in",
+    })
+      .to(curtainPath, {
+        attr: { d: PATH_FULL_SCREEN },
+        duration: 0.38,
+        ease: "power3.out",
+      })
+      // 2. Révélation majestueuse de la carte de réservation
+      .to(
         card,
-        { y: 35, scale: 0.97, opacity: 0 },
-        { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" },
-        "-=0.15"
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.5,
+          ease: "power3.out",
+        },
+        "-=0.18"
       );
 
     return () => {
       tl.kill();
     };
   }, [isOpen]);
+
+  // Fermeture sur la touche Escape
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, handleClose]);
 
   // Effet de bouton magnétique au survol avec GSAP quickTo
   useEffect(() => {
@@ -117,34 +215,10 @@ export default function ReservationOverlay() {
     };
   }, [isOpen, isSubmitted]);
 
-  // Fermeture animée de l'overlay
-  const handleClose = () => {
-    const overlay = overlayRef.current;
-    const card = cardRef.current;
-
-    if (!overlay || !card) {
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("lenis:start"));
-        document.body.style.overflow = "";
-      }
-      closeReservation();
-      setIsSubmitted(false);
-      return;
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === overlayRef.current) {
+      handleClose();
     }
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(new CustomEvent("lenis:start"));
-          document.body.style.overflow = "";
-        }
-        closeReservation();
-        setIsSubmitted(false);
-      },
-    });
-
-    tl.to(card, { y: 25, scale: 0.97, opacity: 0, duration: 0.3, ease: "power2.in" })
-      .to(overlay, { opacity: 0, duration: 0.2 }, "-=0.1");
   };
 
   // Soumission avec animation d'implosion magnétique
@@ -172,22 +246,50 @@ export default function ReservationOverlay() {
   return (
     <div
       ref={overlayRef}
+      onClick={handleBackdropClick}
       data-lenis-prevent="true"
       role="dialog"
       aria-modal="true"
       aria-label="Portail de Réservation La Villa Alfira"
-      className="fixed inset-0 z-[99999] bg-[#0A1610]/92 backdrop-blur-md overflow-y-auto overscroll-contain overlay-scroll p-3 sm:p-6 lg:p-8 flex justify-center items-start"
+      className="fixed inset-0 z-[99999] overflow-y-auto overscroll-contain overlay-scroll p-3 sm:p-6 lg:p-8 flex justify-center items-start"
       style={{ WebkitOverflowScrolling: "touch" }}
     >
+      {/* Rideau SVG Morphing Plein Écran ("Effet Drap") */}
+      <svg
+        className="fixed inset-0 w-full h-full pointer-events-none z-0"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="curtainGoldEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.15" />
+            <stop offset="30%" stopColor="#D4AF37" stopOpacity="0.8" />
+            <stop offset="50%" stopColor="#F9F8F5" stopOpacity="0.95" />
+            <stop offset="70%" stopColor="#D4AF37" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#D4AF37" stopOpacity="0.15" />
+          </linearGradient>
+        </defs>
+        <path
+          ref={curtainPathRef}
+          d={PATH_BOTTOM_FLAT}
+          fill="#0E1E16"
+          stroke="url(#curtainGoldEdge)"
+          strokeWidth="0.5"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
       {/* Texture d'ambiance minérale */}
       <div
-        className="pointer-events-none fixed inset-0 bg-organic-noise opacity-20 transform-gpu"
+        className="pointer-events-none fixed inset-0 bg-organic-noise opacity-20 transform-gpu z-0"
         aria-hidden="true"
       />
 
       <div
         ref={cardRef}
-        className="relative w-full max-w-4xl bg-[#12271C] text-[#F9F8F5] border border-[#D4AF37]/35 rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.7)] my-3 sm:my-6 md:my-8 overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+        className="relative z-10 w-full max-w-4xl bg-[#12271C] text-[#F9F8F5] border border-[#D4AF37]/35 rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.7)] my-3 sm:my-6 md:my-8 overflow-hidden"
       >
         {/* Liseré d'or architectural en haut */}
         <div className="h-1 bg-gradient-to-r from-[#D4AF37]/20 via-[#D4AF37] to-[#D4AF37]/20" />

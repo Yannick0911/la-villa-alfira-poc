@@ -6,12 +6,14 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useReservationStore } from "@/store/reservationStore";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
 
 export default function Hero() {
+  const openReservation = useReservationStore((state) => state.openReservation);
   const containerRef = useRef<HTMLElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -154,9 +156,10 @@ export default function Hero() {
 
         {/* 4. CTA Primaire avec micro-interaction au survol */}
         <div className="hero-stagger mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-          <Link
-            href="#reservation"
-            className="group relative inline-flex items-center justify-center px-8 sm:px-10 py-4 bg-[#D4AF37] text-[#12271C] font-sans text-xs uppercase tracking-[0.25em] font-semibold transition-all duration-500 ease-out hover:bg-[#EAD77B] shadow-[0_6px_24px_rgba(212,175,55,0.25)] hover:shadow-[0_8px_32px_rgba(212,175,55,0.4)] hover:-translate-y-0.5 overflow-hidden"
+          <button
+            type="button"
+            onClick={openReservation}
+            className="group relative inline-flex items-center justify-center px-8 sm:px-10 py-4 bg-[#D4AF37] text-[#12271C] font-sans text-xs uppercase tracking-[0.25em] font-semibold transition-all duration-500 ease-out hover:bg-[#EAD77B] shadow-[0_6px_24px_rgba(212,175,55,0.25)] hover:shadow-[0_8px_32px_rgba(212,175,55,0.4)] hover:-translate-y-0.5 overflow-hidden cursor-pointer"
           >
             {/* Lueur d'accent survol */}
             <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
@@ -180,7 +183,7 @@ export default function Hero() {
                 />
               </svg>
             </span>
-          </Link>
+          </button>
 
           <Link
             href="#carte"

@@ -2,10 +2,10 @@
 
 import React, { useState, useRef } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useReservationStore } from "@/store/reservationStore";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -90,6 +90,7 @@ const dishes: Dish[] = [
 ];
 
 export default function MenuWebGL() {
+  const openReservation = useReservationStore((state) => state.openReservation);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isVisible, setIsVisible] = useState<boolean>(false);
@@ -268,9 +269,10 @@ export default function MenuWebGL() {
             Accord Mets & Vins Rares disponible sur demande
           </p>
 
-          <Link
-            href="#reservation"
-            className="group inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] font-sans font-medium text-[#1B3B2B] hover:text-[#D4AF37] transition-colors duration-300"
+          <button
+            type="button"
+            onClick={openReservation}
+            className="group inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] font-sans font-medium text-[#1B3B2B] hover:text-[#D4AF37] transition-colors duration-300 cursor-pointer"
           >
             <span className="blueprint-line-hover">Réserver pour cette expérience</span>
             <svg
@@ -294,7 +296,7 @@ export default function MenuWebGL() {
                 strokeWidth="3.5"
               />
             </svg>
-          </Link>
+          </button>
         </div>
       </div>
     </section>

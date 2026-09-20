@@ -1,7 +1,21 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { useReservationStore } from "@/store/reservationStore";
 
 export default function Footer() {
+  const openReservation = useReservationStore((state) => state.openReservation);
+
+  const scrollToTop = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <footer className="relative bg-[#12271C] text-[#F9F8F5] pt-20 pb-12 border-t border-[#D4AF37]/20 overflow-hidden">
       {/* Texture subtile en arrière-plan */}
@@ -45,12 +59,13 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-            <a
-              href="#reservation"
-              className="inline-flex items-center justify-center px-7 py-3.5 bg-[#D4AF37] text-[#12271C] text-xs uppercase tracking-[0.25em] font-medium font-sans hover:bg-[#EAD77B] transition-colors duration-300 shadow-[0_4px_16px_rgba(212,175,55,0.2)]"
+            <button
+              type="button"
+              onClick={openReservation}
+              className="inline-flex items-center justify-center px-7 py-3.5 bg-[#D4AF37] text-[#12271C] text-xs uppercase tracking-[0.25em] font-semibold font-sans hover:bg-[#EAD77B] transition-all duration-300 shadow-[0_4px_16px_rgba(212,175,55,0.2)] cursor-pointer"
             >
               Réserver une table
-            </a>
+            </button>
           </div>
         </div>
 
@@ -174,9 +189,62 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Ligne Inférieure : Copyright & Mentions Légales */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/40 font-sans tracking-wider gap-4">
+        {/* Ligne Inférieure : Copyright, Bouton Retour Haut & Mentions Légales */}
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-white/40 font-sans tracking-wider gap-6">
           <p>© 2026 La Villa Alfira. Tous droits réservés.</p>
+
+          {/* Bouton Retour en haut interactif avec double flèche roulante (Awwwards Roll-up) */}
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Remonter en haut de la page"
+            className="group flex items-center gap-3 px-5 py-2.5 rounded-full border border-[#D4AF37]/30 hover:border-[#D4AF37] bg-[#1B3B2B]/40 hover:bg-[#1B3B2B] text-[#D4AF37] transition-all duration-400 cursor-pointer"
+          >
+            <span className="text-[10px] uppercase tracking-[0.25em] font-medium transition-colors duration-300 group-hover:text-[#F9F8F5]">
+              Haut de page
+            </span>
+            <div className="w-4 h-4 overflow-hidden relative flex flex-col justify-start items-center">
+              <span className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-1/2">
+                {/* Flèche 1 (visible initialement) */}
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-3 h-3 my-0.5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 9.5V2.5M6 2.5L2.5 6M6 2.5L9.5 6"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {/* Flèche 2 (arrive par le bas au survol) */}
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-3 h-3 my-0.5 text-[#F9F8F5]"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 9.5V2.5M6 2.5L2.5 6M6 2.5L9.5 6"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
+
           <div className="flex items-center space-x-6">
             <Link href="#mentions" className="hover:text-white/70 transition-colors">
               Mentions Légales
