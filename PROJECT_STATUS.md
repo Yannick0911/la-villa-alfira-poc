@@ -4,48 +4,62 @@
 
 - **Framework & Rendu** : Next.js 14 (App Router, TypeScript, React 18).
 - **Style & Design System** : Tailwind CSS v3 avec palette stricte configurée :
-  - Fond Écru minéral : `#F9F8F5`
+  - Fond Écru minéral : `#F9F8F5` / `#F0EDE6` (bandeau Marquee & fonds de cartes)
   - Vert Émeraude profond : `#1B3B2B` / `#12271C`
-  - Or Champagne (accents & lueurs) : `#D4AF37`
-- **Typographie d'auteur** : `Playfair Display` (titres, menus, logo) & `Inter` (corps de texte) via `next/font/google`.
-- **Moteur d'animation** : GSAP 3 avec `@gsap/react` (`useGSAP`) et `ScrollTrigger` pour les révélations séquentielles et le parallaxe.
-- **Texture d'ambiance** : Calque fixe de bruit minéral organique tactile en SVG pur vectoriel (`.bg-organic-noise`).
+  - Or Champagne (accents, bordures & séparateurs) : `#D4AF37`
+- **Typographie d'auteur** : `Playfair Display` (titres majeurs, menus, logo) & `Inter` (corps de texte & métadonnées) via `next/font/google`.
+- **Moteur d'animation** : GSAP 3 avec `@gsap/react` (`useGSAP`) et `ScrollTrigger` pour le déploiement des séparateurs et l'apparition échelonnée des blocs.
+- **Texture d'ambiance** : Calque fixe de bruit minéral organique vectoriel (`.bg-organic-noise`).
 - **Images distantes** : Configuration de `images.unsplash.com` dans `next.config.mjs` pour le rendu optimisé Next.js.
+- **Conformité Blueprint Gucci Osteria** :
+  - Découpe d'arche `data-shape="upper_arch_tall"` traduite en `aspect-[3/4] rounded-t-full` avec liseré doré protecteur.
+  - Micro-interaction `bottom-line-anim` et flèche vectorielle dynamique sur les boutons d'action "DÉCOUVRIR".
+  - Séparateurs 1px s'étirant au scroll (`scaleX: 0 -> 1`) via `ScrollTrigger`.
+  - Marquee infini fluide et pause au survol (`.animate-marquee-track`).
 - **Règles design** : Zéro emoji Unicode dans l'UI, 100% icônes vectorielles SVG, espace blanc directif, aucun style "AI slop".
 
 ## État actuel
 
 - **Layout Global** :
-  - `Header.tsx` : Header fixe devenant opaque/vitré (`backdrop-blur-md`) au scroll, logo centré, burger vectoriel avec overlay plein écran animé avec GSAP, bouton de réservation or champagne.
-  - `Footer.tsx` : Footer 4 colonnes en vert émeraude nuit, navigation complète, horaires Mardi-Dimanche, contact Cocody Abidjan et protocole d'accueil.
-- **Section Hero (`components/sections/Hero.tsx`) complétée et animée** :
-  - Format immersif (92vh - 100vh) avec cadre architectural épuré (inspiration Gucci Osteria).
-  - Image de fond haute résolution Unsplash texturée avec triple dégradé protecteur (teinte émeraude sombre, vignette radiale et texture organique) garantissant une lisibilité optimale.
-  - Les 5 éléments de contenu imposés sont intégrés fidèlement :
-    1. Eyebrow : *Haute gastronomie de la terre à l'assiette • Cocody II Plateaux* (avec filets or champagne).
-    2. Titre : *L'art culinaire ivoirien magnifié par notre potager biologique* (Playfair Display majestueux).
-    3. Sous-titre : *Une expérience sensorielle unique au cœur d'un domaine naturel préservé de 3 000 m²* (Inter).
-    4. CTA primaire : *Réserver votre table* (micro-interaction au survol, lueur dorée, flèche SVG) + lien secondaire *Découvrir la carte*.
-    5. Preuve sociale : *Recommandé par Forbes Afrique • 600+ avis gastronomiques certifiés* + indicateur de défilement animé.
-  - **Animations GSAP (`useGSAP`)** :
-    - Timeline d'entrée : Révélation progressive (stagger) des textes avec translation verticale douce (`y: 40 -> 0`) et opacité, combinée à une respiration d'échelle de l'image (`scale: 1.18 -> 1.05`).
-    - Parallaxe au scroll : Déplacement cinématique lié au scroll de la page via `ScrollTrigger` (`scrub: 0.6`).
-- **Intégration** : Section Hero montée dans `app/page.tsx`.
-- **Validation technique** : `npm run build` exécuté avec succès (0 erreur de lint, types TypeScript stricts validés, génération SSG propre).
-- **Serveur de développement** : Actif en tâche de fond sur **http://localhost:3002** (port documenté dans `~/dev/PORTS.md`).
+  - `Header.tsx` : Fixe devenant vitré (`backdrop-blur-md`) au scroll, logo centré, menu burger vectoriel plein écran animé GSAP, CTA de réservation or champagne.
+  - `Footer.tsx` : 4 colonnes en vert émeraude nuit, navigation complète, horaires Mardi-Dimanche, protocole d'accueil et contact Cocody Abidjan.
+- **Section Hero (`components/sections/Hero.tsx`)** :
+  - Cadre immersif (92vh - 100vh), photographie texturée avec triple dégradé protecteur.
+  - 5 éléments textuels d'accroche (Eyebrow terroirs, titre Playfair, sous-titre Inter, CTA interactifs, mentions Forbes & avis certifiés).
+  - Animations GSAP d'entrée échelonnée et parallaxe cinématique au scroll.
+- **Bandeau de Transition Marquee (`components/ui/Marquee.tsx`)** :
+  - Bande passante infinie fluide de texte en écru minéral (`#F0EDE6`) avec séparateurs losanges dorés SVG.
+  - Pause automatique au survol (`hover:animation-play-state: paused`).
+- **Section Menu & Expériences (`components/sections/FeaturedMenu.tsx`)** :
+  - Titre de section "Les Trilogies Gastronomiques" avec chapô et espace blanc directif.
+  - 3 "Wall Blocks" fidèles au blueprint :
+    1. *01 • Menu Végétal & Terroirs* — **Le Potager Magnifié** (Légumes d'antan étouffés, émulsion d'herbes sauvages).
+    2. *02 • Pêche Côtière & Épices Rares* — **Pêche Côtière** (Arrivage Grand-Bassam & San-Pédro, combava et braises d'acajou).
+    3. *03 • Grand Classique Sublimé* — **Racines & Héritage** (Attiéké croustillant, jus corsé cacao grand cru Divo et truffe d'Afrique).
+  - Cartes images au format arche (`aspect-[3/4] rounded-t-full`) avec zoom cinématique (`group-hover:scale-105`) et liseré doré or champagne.
+  - Révélation échelonnée des blocs (image + contenu) synchronisée avec `ScrollTrigger`.
+  - Lignes de séparation horizontales animées (`scaleX: 0 -> 1`) entre chaque bloc.
+  - Bouton CTA "DÉCOUVRIR" avec animation signature `blueprint-line-hover` et translation de la flèche SVG.
+- **Intégration** : Composants montés sous le `<Hero />` dans `app/page.tsx`.
+- **Validation technique** :
+  - `npm run lint` : 0 avertissement, 0 erreur.
+  - `npm run build` : Compilation Next.js App Router 100% réussie (5/5 pages statiques générées).
+- **Serveur de développement** : Actif sur **http://localhost:3002** (documenté dans `~/dev/PORTS.md`).
 
 ## En cours
 
-- En attente de la validation visuelle du Hero par l'utilisateur sur le navigateur local.
+- En attente de la validation visuelle du contenu scrollable par l'utilisateur (Marquee, cartes arche, micro-interactions et séparateurs).
 
 ## Bloquant / en attente d'une décision utilisateur
 
-- Validation du rendu esthétique du Hero (ambiance visuelle, typographie, lisibilité, rythme des animations d'entrée et parallaxe).
-- Validation de la section suivante à concevoir (ex: Le Potager & la Philosophie du Chef, La Carte Gastronomique, ou Les Espaces du Domaine).
+- Validation esthétique et ergonomique du contenu scrollable de la page d'accueil sur `http://localhost:3002`.
+- Décision sur les prochaines sections à intégrer (ex: Espace Événements / Réservation privée, Philosophie du Chef, Galerie du Domaine).
 
 ## Dernière session
 
-- Ajout de `@gsap/react` et configuration d'Unsplash dans `next.config.mjs`.
-- Création du composant `Hero.tsx` avec les 5 éléments textuels, `useGSAP` et ScrollTrigger.
-- Intégration du Hero dans `app/page.tsx`.
-- Test de compilation de production et enregistrement du commit `feat(home): ajout du hero animé avec animations GSAP et contenu premium`.
+- Création du composant `components/ui/Marquee.tsx`.
+- Création du composant `components/sections/FeaturedMenu.tsx` (Wall Blocks arche, CTA blueprint, séparateurs animés ScrollTrigger).
+- Intégration dans `app/page.tsx`.
+- Ajout des règles CSS personnalisées (`@keyframes marquee`, `blueprint-line-hover`, `@keyframes bottom-line-anim`) dans `app/globals.css`.
+- Vérification complète lint & build.
+- Mise à jour exhaustive de `PROJECT_STATUS.md`.

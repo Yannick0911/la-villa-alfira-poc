@@ -63,3 +63,51 @@ body {
     text-wrap: balance;
   }
 }
+
+/* Blueprint Keyframes : Bottom line hover animation */
+@keyframes bottom-line-anim { 
+  0% { transform-origin: right center; transform: scaleX(1); }
+  40% { transform-origin: right center; transform: scaleX(0); }
+  60% { transform-origin: left center; transform: scaleX(0); }
+  100% { transform-origin: left center; transform: scaleX(1); }
+}
+
+.blueprint-line-hover {
+  position: relative;
+  display: inline-block;
+}
+
+.blueprint-line-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .blueprint-line-hover::after,
+.blueprint-line-hover:hover::after {
+  transform: scaleX(1);
+}
+
+/* Marquee infini fluide */
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee-track:hover {
+  animation-play-state: paused;
+}
