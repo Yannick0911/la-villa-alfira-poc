@@ -3,8 +3,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import { useReservationStore } from "@/store/reservationStore";
 
 export default function Header() {
+  const openReservation = useReservationStore((state) => state.openReservation);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuOverlayRef = useRef<HTMLDivElement>(null);
@@ -167,9 +169,10 @@ export default function Header() {
 
           {/* DROITE : Bouton CTA "Réserver" avec accent Or champagne */}
           <div className="flex-1 flex items-center justify-end">
-            <a
-              href="#reservation"
-              className="relative inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 text-xs uppercase tracking-[0.22em] font-medium font-sans text-[#1B3B2B] border border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37] hover:text-[#12271C] transition-all duration-400 ease-out shadow-[0_2px_12px_rgba(212,175,55,0.12)] group overflow-hidden"
+            <button
+              type="button"
+              onClick={() => openReservation()}
+              className="relative inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 text-xs uppercase tracking-[0.22em] font-medium font-sans text-[#1B3B2B] border border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37] hover:text-[#12271C] transition-all duration-400 ease-out shadow-[0_2px_12px_rgba(212,175,55,0.12)] group overflow-hidden cursor-pointer"
             >
               <span className="relative z-10 flex items-center gap-2">
                 <span>Réserver</span>
@@ -191,7 +194,7 @@ export default function Header() {
                   />
                 </svg>
               </span>
-            </a>
+            </button>
           </div>
         </div>
       </header>
@@ -322,13 +325,16 @@ export default function Header() {
             </div>
 
             <div className="pt-2">
-              <a
-                href="#reservation"
-                onClick={() => setIsMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center py-3.5 px-6 bg-[#D4AF37] text-[#12271C] font-sans text-xs uppercase tracking-[0.25em] font-semibold hover:bg-[#EAD77B] transition-colors duration-300"
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  openReservation();
+                }}
+                className="w-full inline-flex items-center justify-center py-3.5 px-6 bg-[#D4AF37] text-[#12271C] font-sans text-xs uppercase tracking-[0.25em] font-semibold hover:bg-[#EAD77B] transition-colors duration-300 cursor-pointer"
               >
                 Réserver une table
-              </a>
+              </button>
             </div>
           </div>
         </div>

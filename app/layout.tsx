@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import CustomCursor from "@/components/ui/CustomCursor";
 import Preloader from "@/components/ui/Preloader";
+import ReservationOverlay from "@/components/reservation/ReservationOverlay";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -33,6 +34,9 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-[#F9F8F5] text-[#1B3B2B] font-sans antialiased selection:bg-[#D4AF37]/20 selection:text-[#1B3B2B] flex flex-col relative">
+        {/* Portail immersif de réservation plein écran */}
+        <ReservationOverlay />
+
         {/* Preloader Awwwards d'accueil */}
         <Preloader />
 
