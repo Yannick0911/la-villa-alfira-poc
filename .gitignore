@@ -1,0 +1,35 @@
+# Dependances
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Cache d'outils de build (voir 25-project-conventions.md du gabarit)
+.vite/
+.turbo/
+.parcel-cache/
+
+# Variables d'environnement
+.env
+.env.local
+.env.*.local
+
+# Tests / couverture
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editeurs / OS
+.DS_Store
+*.pem
+*.key
+
+# Dossier brut d'extraction (images de reference, blueprint.md deja copie a la racine)
+gucciosteria_com_en/
