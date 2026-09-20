@@ -12,6 +12,7 @@ dist/
 .vite/
 .turbo/
 .parcel-cache/
+*.tsbuildinfo
 
 # Variables d'environnement
 .env

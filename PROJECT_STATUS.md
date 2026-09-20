@@ -7,9 +7,19 @@
   - Fond Écru minéral : `#F9F8F5` / `#F0EDE6` (sections éditoriales, cartes, bandeau)
   - Vert Émeraude profond : `#1B3B2B` / `#12271C` (texte, contrastes nocturnes, médaillons)
   - Or Champagne (accents, contours, filets et lueurs) : `#D4AF37`
+- **Moteur 3D & Shaders WebGL (`Three.js` + `@react-three/fiber` + `@react-three/drei`)** :
+  - **DistortionMaterial GLSL Custom (`components/webgl/DistortionMaterial.ts`)** :
+    - Shaders personnalisés (Vertex & Fragment GLSL) pour distorsion liquide en temps réel.
+    - Mix morphologique fluide entre deux textures (`uTexture1` -> `uTexture2`) piloté par `uProgress`.
+    - Algorithme de bruit Simplex 2D combiné à une displacement map pour générer des ondulations organiques.
+    - Aberration chromatique cinématique (RGB shift subtil) et vignette minérale émeraude intégrée.
+  - **Canvas R3F Réactif (`components/webgl/Scene.tsx`)** :
+    - Rendu GPU accéléré avec `dpr={[1, 2]}` et `powerPreference: "high-performance"`.
+    - Inclinaison 3D inertielle au pointeur (`lerp` sur rotation x/y).
+    - Transition d'opacité douce et gestion de cache des textures distantes.
 - **Physique & Moteur d'Animation Awwwards** :
   - **Lenis (`lenis` v1.3.26)** : Moteur de défilement doux (Smooth Scroll) avec interpolation d'inertie physique naturelle (`duration: 1.25s`, easing exponentiel).
-  - **GSAP 3 + `@gsap/react` (`useGSAP`) + `ScrollTrigger`** : Synchronisation bidirectionnelle fluide entre Lenis et GSAP Ticker (`lagSmoothing(0)`), révélations échelonnées et parallaxe.
+  - **GSAP 3 + `@gsap/react` (`useGSAP`) + `ScrollTrigger`** : Synchronisation bidirectionnelle fluide entre Lenis et GSAP Ticker (`lagSmoothing(0)`), révélations échelonnées, animations des uniforms de shaders et parallaxe.
   - **Custom Cursor Awwwards (`components/ui/CustomCursor.tsx`)** : Curseur minimaliste or champagne à double niveau (point focal + anneau halo magnétique) animé à 120fps via `gsap.quickTo`. Masqué élégamment sur mobile/tactile via CSS media query `(hover: hover) and (pointer: fine)`.
 - **Typographie d'auteur** : `Playfair Display` (titres majeurs, monogrammes, menus) & `Inter` (corps éditorial & données chiffrées) via `next/font/google`.
 - **Textures & Masques SVG Organiques** :
@@ -31,18 +41,19 @@
   - Animations GSAP d'entrée échelonnée et parallaxe cinématique au scroll.
 - **Bandeau de Transition Marquee (`components/ui/Marquee.tsx`)** :
   - Bande passante infinie fluide de texte en écru minéral (`#F0EDE6`) avec séparateurs losanges dorés SVG et pause au survol.
-- **Section Menu & Expériences (`components/sections/FeaturedMenu.tsx`)** :
-  - "Les Trilogies Gastronomiques" avec 3 Wall Blocks fidèles au blueprint (*Le Potager Magnifié*, *Pêche Côtière*, *Racines & Héritage*).
+- **Section Menu & Expériences Trilogies (`components/sections/FeaturedMenu.tsx`)** :
+  - 3 Wall Blocks fidèles au blueprint (*Le Potager Magnifié*, *Pêche Côtière*, *Racines & Héritage*).
   - Cartes images au format arche (`aspect-[3/4] rounded-t-full`) avec zoom doux au survol (`group-hover:scale-105`) et liseré or champagne.
   - Séparateurs horizontaux animés au scroll (`scaleX: 0 -> 1`) et CTA "DÉCOUVRIR" avec animation signature `blueprint-line-hover`.
 - **Section Storytelling "Le Domaine" (`components/sections/Storytelling.tsx`)** :
   - Layout éditorial asymétrique grand format (5 cols édito / 7 cols visuel).
-  - Titre "L'Éden de Cocody", récit sur le Chef Charlie Koffi et la doctrine radicale "De la terre à l'assiette".
-  - Encadré citation / manifeste culinaire à liseré or champagne.
-  - Bloc repères chiffrés : `3 000 m²` (Éden Vivant), `100%` (Permaculture), `0 km` (Terre à l'Assiette).
-  - Composition d'images superposées avec masque SVG organique asymétrique (inspiration Pier88 Coast) et photo secondaire du Chef avec parallaxe GSAP.
-  - Badge circulaire rotatif interactif "LA VILLA ALFIRA ✦ 3000M² DE NATURE ✦" avec cœur de monogramme VA.
-  - CTA "Découvrir la philosophie du Chef" avec micro-interaction de survol blueprint.
+  - Récit sur le Chef Charlie Koffi, philosophie "De la terre à l'assiette", citation or champagne et repères chiffrés.
+  - Composition d'images superposées avec masque SVG organique asymétrique (Pier88 Coast) et CircularBadge rotatif.
+- **Section Carte Gastronomique Interactive WebGL (`components/sections/MenuWebGL.tsx`)** :
+  - Layout HTML élégant avec 5 créations culinaires d'auteur (*L'Attiéké à la Truffe & Cacao de Divo*, *La Langouste Royale*, *Le Pigeonneau*, *Le Mérou Blanc*, *La Sphère Cacao*).
+  - Canvas R3F en arrière-plan architectural en arche dorée avec rendu de distorsion liquide en temps réel.
+  - Survol des lignes de plats synchronisé avec GSAP pour déclencher la transition liquide du shader et mettre à jour le label de catégorie.
+  - Intégration dans `app/page.tsx` via `next/dynamic` avec `ssr: false` garantissant 0 erreur d'hydratation côté serveur.
 - **Validation technique** :
   - `npm run lint` : 0 avertissement, 0 erreur.
   - `npm run build` : Compilation Next.js App Router 100% réussie (5/5 pages statiques générées).
@@ -50,18 +61,18 @@
 
 ## En cours
 
-- En attente de la validation visuelle globale par l'utilisateur sur `http://localhost:3002` (fluidité du Smooth Scroll Lenis, précision du Custom Cursor et élégance de la section Storytelling).
+- En attente de la validation visuelle par l'utilisateur de l'effet de distorsion liquide WebGL et du comportement au survol de la carte gastronomique sur `http://localhost:3002`.
 
 ## Bloquant / en attente d'une décision utilisateur
 
-- Retour visuel de l'utilisateur sur l'inertie de scroll et les masques SVG organiques.
-- Arbitrage sur la prochaine étape : Section Espaces Privatifs / Événements, Formulaire de Réservation immersif ou Galerie dynamique.
+- Retour visuel sur la dynamique du shader de distorsion liquide (intensité, vitesse de transition, aberration chromatique).
+- Prochaines étapes : Module de réservation interactive de table / salon privé ou Galerie interactive du domaine.
 
 ## Dernière session
 
-- Installation de `lenis` v1.3.26 via `pnpm`.
-- Création du provider `components/ui/SmoothScroll.tsx` synchronisé avec GSAP ScrollTrigger ticker.
-- Création du composant `components/ui/CustomCursor.tsx` (GSAP quickTo, halo magnétique, exclusion mobile propre).
-- Création du composant `components/sections/Storytelling.tsx` avec masque SVG organique asymétrique, CircularBadge en rotation continue et repères éditoriaux du domaine.
-- Intégration dans `app/layout.tsx`, `app/page.tsx` et `app/globals.css`.
-- Validation TypeScript stricte et compilation de production réussie.
+- Installation de `@react-three/fiber` et `@react-three/drei` compatibles React 18 via `pnpm`.
+- Création du ShaderMaterial personnalisable `components/webgl/DistortionMaterial.ts` (GLSL simplex noise, aberration chromatique, mix de textures).
+- Création de la scène 3D `components/webgl/Scene.tsx` (gestion de textures, animations des uniforms via GSAP, inclinaison dynamique au pointeur).
+- Création du composant `components/sections/MenuWebGL.tsx` avec les 5 plats emblématiques et Canvas WebGL positionné en arrière-plan.
+- Intégration sécurisée dans `app/page.tsx` avec `next/dynamic` (`ssr: false`).
+- Réécriture intégrale de `PROJECT_STATUS.md`.
