@@ -11,8 +11,9 @@
   --gold-champagne: #D4AF37;
 }
 
+@import "lenis/dist/lenis.css";
+
 html {
-  scroll-behavior: smooth;
   background-color: #F9F8F5;
 }
 
@@ -22,6 +23,13 @@ body {
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Masquage du curseur natif uniquement sur les interfaces avec pointeur fin (souris / trackpad) */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
 }
 
 /* Organic mineral noise texture */

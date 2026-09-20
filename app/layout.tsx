@@ -3,6 +3,8 @@ import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SmoothScroll from "@/components/ui/SmoothScroll";
+import CustomCursor from "@/components/ui/CustomCursor";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -30,22 +32,28 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-[#F9F8F5] text-[#1B3B2B] font-sans antialiased selection:bg-[#D4AF37]/20 selection:text-[#1B3B2B] flex flex-col relative">
+        {/* Curseur personnalisé Awwwards avec physique GSAP */}
+        <CustomCursor />
+
         {/* Calque de texture organique minérale tactile */}
         <div
           className="pointer-events-none fixed inset-0 z-30 bg-organic-noise opacity-35 mix-blend-multiply"
           aria-hidden="true"
         />
 
-        {/* Header fixe avec menu burger et CTA Réserver */}
-        <Header />
+        {/* Provider Lenis pour le défilement fluide synchronisé GSAP */}
+        <SmoothScroll>
+          {/* Header fixe avec menu burger et CTA Réserver */}
+          <Header />
 
-        {/* Contenu principal de la page */}
-        <main className="flex-grow">
-          {children}
-        </main>
+          {/* Contenu principal de la page */}
+          <main className="flex-grow">
+            {children}
+          </main>
 
-        {/* Footer avec structure de navigation et contacts */}
-        <Footer />
+          {/* Footer avec structure de navigation et contacts */}
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );
