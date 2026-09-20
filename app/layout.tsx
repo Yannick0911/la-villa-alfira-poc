@@ -7,6 +7,7 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import CustomCursor from "@/components/ui/CustomCursor";
 import Preloader from "@/components/ui/Preloader";
 import ReservationOverlay from "@/components/reservation/ReservationOverlay";
+import TerroirTexture from "@/components/ui/TerroirTexture";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -42,6 +43,9 @@ export default function RootLayout({
 
         {/* Curseur personnalisé Awwwards avec physique GSAP */}
         <CustomCursor />
+
+        {/* Texture Terroir & Terre Crue permanente en arrière-plan */}
+        <TerroirTexture />
 
         {/* Calque de texture organique minérale tactile avec accélération GPU */}
         <div
