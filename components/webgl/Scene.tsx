@@ -28,6 +28,22 @@ function LiquidPlane({
   const currentTextureRef = useRef<THREE.Texture | null>(null);
   const material = useMemo(() => new DistortionMaterial(), []);
 
+  // Nettoyage strict du cycle de vie React/WebGL : purge de la VRAM GPU et kill GSAP au démontage
+  useEffect(() => {
+    const cache = texturesCache.current;
+    const mat = material;
+
+    return () => {
+      gsap.killTweensOf(mat);
+      cache.forEach((tex) => {
+        tex.dispose();
+      });
+      cache.clear();
+      currentTextureRef.current = null;
+      mat.dispose();
+    };
+  }, [material]);
+
   // 1. Préchargement en tâche de fond de toutes les textures de la carte pour zéro latence
   useEffect(() => {
     if (typeof window === "undefined" || allImageUrls.length === 0) return;
@@ -47,10 +63,12 @@ function LiquidPlane({
     });
   }, [allImageUrls]);
 
-  // 2. Gestion des transitions fluides au survol
+  // 2. Gestion des transitions fluides au survol avec morphing liquide
   useEffect(() => {
     if (!activeImageUrl || typeof window === "undefined") return;
 
+    let isMounted = true;
+    const mat = materialRef.current;
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
 
@@ -65,7 +83,9 @@ function LiquidPlane({
             loadedTex.minFilter = THREE.LinearFilter;
             loadedTex.magFilter = THREE.LinearFilter;
             loadedTex.generateMipmaps = false;
-            texturesCache.current.set(url, loadedTex);
+            if (isMounted) {
+              texturesCache.current.set(url, loadedTex);
+            }
             resolve(loadedTex);
           },
           undefined,
@@ -84,7 +104,9 @@ function LiquidPlane({
               ctx.fillText("La Villa Alfira", 256, 256);
             }
             const fallbackTex = new THREE.CanvasTexture(canvas);
-            texturesCache.current.set(url, fallbackTex);
+            if (isMounted) {
+              texturesCache.current.set(url, fallbackTex);
+            }
             resolve(fallbackTex);
           }
         );
@@ -92,7 +114,7 @@ function LiquidPlane({
     };
 
     getOrLoadTexture(activeImageUrl).then((incomingTexture) => {
-      if (!materialRef.current) return;
+      if (!isMounted || !materialRef.current) return;
 
       // Initialisation premier affichage
       if (!currentTextureRef.current) {
@@ -110,13 +132,13 @@ function LiquidPlane({
       materialRef.current.uTexture2 = incomingTexture;
       materialRef.current.uProgress = 0;
 
-      gsap.killTweensOf(materialRef.current);
+      gsap.killTweensOf(materialRef.current, "uProgress");
       gsap.to(materialRef.current, {
         uProgress: 1,
         duration: 0.85,
         ease: "power2.inOut",
         onComplete: () => {
-          if (materialRef.current) {
+          if (isMounted && materialRef.current) {
             materialRef.current.uTexture1 = incomingTexture;
             materialRef.current.uProgress = 0;
             currentTextureRef.current = incomingTexture;
@@ -124,19 +146,34 @@ function LiquidPlane({
         },
       });
     });
+
+    return () => {
+      isMounted = false;
+      if (mat) {
+        gsap.killTweensOf(mat, "uProgress");
+      }
+    };
   }, [activeImageUrl]);
 
   // 3. Animation d'opacité selon l'état de survol
   useEffect(() => {
-    if (!materialRef.current) return;
-    gsap.to(materialRef.current, {
+    const mat = materialRef.current;
+    if (!mat) return;
+    gsap.killTweensOf(mat, "uOpacity");
+    gsap.to(mat, {
       uOpacity: isHovered ? 0.92 : 0.25,
       duration: 0.5,
       ease: "power2.out",
     });
+
+    return () => {
+      if (mat) {
+        gsap.killTweensOf(mat, "uOpacity");
+      }
+    };
   }, [isHovered]);
 
-  // 4. Boucle de rendu : n'exécute le calcul GPU que si la section est visible
+  // 4. Boucle de rendu : suspendue quand la section n'est pas dans le viewport
   useFrame((state, delta) => {
     if (!isVisible) return;
 
@@ -199,7 +236,7 @@ export default function Scene({
           powerPreference: "high-performance",
         }}
         dpr={[1, 1.5]}
-        frameloop={isVisible ? "always" : "demand"}
+        frameloop={isVisible ? "always" : "never"}
       >
         <LiquidPlane
           activeImageUrl={activeImageUrl}

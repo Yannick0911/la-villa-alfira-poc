@@ -11,20 +11,27 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
 
-// Composant SVG CircularBadge en rotation continue
+// Composant SVG CircularBadge en rotation continue avec cleanup
 function CircularBadge({ className = "" }: { className?: string }) {
   const badgeRef = useRef<SVGSVGElement>(null);
 
-  useGSAP(() => {
-    if (!badgeRef.current) return;
-    gsap.to(badgeRef.current, {
-      rotation: 360,
-      duration: 26,
-      repeat: -1,
-      ease: "none",
-      transformOrigin: "center center",
-    });
-  });
+  useGSAP(
+    () => {
+      if (!badgeRef.current) return;
+      const tween = gsap.to(badgeRef.current, {
+        rotation: 360,
+        duration: 26,
+        repeat: -1,
+        ease: "none",
+        transformOrigin: "center center",
+      });
+
+      return () => {
+        tween.kill();
+      };
+    },
+    { scope: badgeRef }
+  );
 
   return (
     <div className={`relative flex items-center justify-center select-none ${className}`}>
@@ -72,10 +79,12 @@ export default function Storytelling() {
 
   useGSAP(
     () => {
+      const triggers: ScrollTrigger[] = [];
+
       // 1. Révélation au scroll de la colonne éditoriale
       if (textContentRef.current) {
         const elements = textContentRef.current.querySelectorAll(".story-anim-item");
-        gsap.fromTo(
+        const animText = gsap.fromTo(
           elements,
           { y: 45, opacity: 0 },
           {
@@ -91,11 +100,12 @@ export default function Storytelling() {
             },
           }
         );
+        if (animText.scrollTrigger) triggers.push(animText.scrollTrigger);
       }
 
       // 2. Parallaxe doux sur la composition d'images
       if (mainImageRef.current) {
-        gsap.fromTo(
+        const animMain = gsap.fromTo(
           mainImageRef.current,
           { y: 30, opacity: 0.85 },
           {
@@ -110,10 +120,11 @@ export default function Storytelling() {
             },
           }
         );
+        if (animMain.scrollTrigger) triggers.push(animMain.scrollTrigger);
       }
 
       if (secondaryImageRef.current) {
-        gsap.fromTo(
+        const animSec = gsap.fromTo(
           secondaryImageRef.current,
           { y: 50, scale: 0.95 },
           {
@@ -128,7 +139,12 @@ export default function Storytelling() {
             },
           }
         );
+        if (animSec.scrollTrigger) triggers.push(animSec.scrollTrigger);
       }
+
+      return () => {
+        triggers.forEach((t) => t.kill());
+      };
     },
     { scope: containerRef }
   );
@@ -269,7 +285,6 @@ export default function Storytelling() {
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"
                   className="object-cover object-center transition-transform duration-1000 ease-out hover:scale-105"
-                  priority
                 />
 
                 {/* Voile d'atmosphère minérale */}

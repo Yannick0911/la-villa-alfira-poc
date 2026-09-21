@@ -58,6 +58,11 @@ export default function DayNightAtmosphere() {
         { left: "100%", ease: "none" },
         0
       );
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
     },
     { scope: containerRef }
   );

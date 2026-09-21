@@ -187,6 +187,11 @@ export default function FeaturedMenu() {
           },
           1
         );
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
     },
     { scope: sectionRef }
   );

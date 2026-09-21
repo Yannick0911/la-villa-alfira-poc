@@ -41,7 +41,7 @@ const dishes: Dish[] = [
       "Attiéké croustillant toasté aux fèves de cacao de Divo, lamelles de truffe d'Afrique et beurre noisette infusé au thym du potager.",
     price: "28 000 FCFA",
     image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1200",
+      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=75&w=800",
   },
   {
     id: "langouste-braisee",
@@ -52,7 +52,7 @@ const dishes: Dish[] = [
       "Chair nacrée saisie sur braises d'acajou, nage réduite au combava, piment doux confit et tombée de jeunes pousses.",
     price: "42 000 FCFA",
     image:
-      "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&q=80&w=1200",
+      "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&q=75&w=800",
   },
   {
     id: "pigeonneau-combava",
@@ -63,7 +63,7 @@ const dishes: Dish[] = [
       "Filets rôtis rosés, ballotine aux feuilles de manioc douces, jus court corsé au poivre sauvage de Likouala.",
     price: "35 000 FCFA",
     image:
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=1200",
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=75&w=800",
   },
   {
     id: "merou-selim",
@@ -74,7 +74,7 @@ const dishes: Dish[] = [
       "Pavé laqué à l'huile vierge de palme rouge clarifiée, émulsion de fleurs de gombo et crumble de maïs blanc.",
     price: "32 000 FCFA",
     image:
-      "https://images.unsplash.com/photo-1579027989536-b7b1f875659b?auto=format&fit=crop&q=80&w=1200",
+      "https://images.unsplash.com/photo-1579027989536-b7b1f875659b?auto=format&fit=crop&q=75&w=800",
   },
   {
     id: "sphere-cacao",
@@ -85,7 +85,7 @@ const dishes: Dish[] = [
       "Coque chocolat noir 72% de plantation, ganache montée vanille de Man, gelée acidulée au bissap sauvage et éclats d'or.",
     price: "22 000 FCFA",
     image:
-      "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&q=80&w=1200",
+      "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&q=75&w=800",
   },
 ];
 
@@ -115,10 +115,10 @@ export default function MenuWebGL() {
 
   useGSAP(
     () => {
-      // Animation d'apparition des lignes de plats au scroll
+      // Animation d'apparition des lignes de plats au scroll avec cleanup strict
       if (menuContainerRef.current) {
         const rows = menuContainerRef.current.querySelectorAll(".dish-row");
-        gsap.fromTo(
+        const anim = gsap.fromTo(
           rows,
           { y: 35, opacity: 0 },
           {
@@ -134,6 +134,11 @@ export default function MenuWebGL() {
             },
           }
         );
+
+        return () => {
+          anim.scrollTrigger?.kill();
+          anim.kill();
+        };
       }
     },
     { scope: sectionRef }

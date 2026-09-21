@@ -26,98 +26,117 @@ export default function SignatureParallax() {
       const container = containerRef.current;
       if (!container) return;
 
+      const anims: (gsap.core.Tween | gsap.core.Timeline)[] = [];
+
       // 1. Calque Arrière-plan (z-0) : Typographie géante - déplacement lent
       if (textBgRef.current) {
-        gsap.fromTo(
-          textBgRef.current,
-          { yPercent: 20 },
-          {
-            yPercent: -20,
-            ease: "none",
-            scrollTrigger: {
-              trigger: container,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-            },
-          }
+        anims.push(
+          gsap.fromTo(
+            textBgRef.current,
+            { yPercent: 20 },
+            {
+              yPercent: -20,
+              ease: "none",
+              scrollTrigger: {
+                trigger: container,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.2,
+              },
+            }
+          )
         );
       }
 
       // 2. Calque Médian (z-10) : Sujet d'exception - déplacement intermédiaire
       if (centerObjectRef.current) {
-        gsap.fromTo(
-          centerObjectRef.current,
-          { yPercent: 30, scale: 0.94 },
-          {
-            yPercent: -30,
-            scale: 1.05,
-            ease: "none",
-            scrollTrigger: {
-              trigger: container,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          }
+        anims.push(
+          gsap.fromTo(
+            centerObjectRef.current,
+            { yPercent: 30, scale: 0.94 },
+            {
+              yPercent: -30,
+              scale: 1.05,
+              ease: "none",
+              scrollTrigger: {
+                trigger: container,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            }
+          )
         );
       }
 
       // 3. Calques Premier Plan (z-20) : Botanique floutée (DoF) - déplacement rapide
       if (fgLeftRef.current) {
-        gsap.fromTo(
-          fgLeftRef.current,
-          { yPercent: 55, rotate: -15 },
-          {
-            yPercent: -65,
-            rotate: 20,
-            ease: "none",
-            scrollTrigger: {
-              trigger: container,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5,
-            },
-          }
+        anims.push(
+          gsap.fromTo(
+            fgLeftRef.current,
+            { yPercent: 55, rotate: -15 },
+            {
+              yPercent: -65,
+              rotate: 20,
+              ease: "none",
+              scrollTrigger: {
+                trigger: container,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.5,
+              },
+            }
+          )
         );
       }
 
       if (fgRightRef.current) {
-        gsap.fromTo(
-          fgRightRef.current,
-          { yPercent: 70, rotate: 10 },
-          {
-            yPercent: -80,
-            rotate: -25,
-            ease: "none",
-            scrollTrigger: {
-              trigger: container,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.4,
-            },
-          }
+        anims.push(
+          gsap.fromTo(
+            fgRightRef.current,
+            { yPercent: 70, rotate: 10 },
+            {
+              yPercent: -80,
+              rotate: -25,
+              ease: "none",
+              scrollTrigger: {
+                trigger: container,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.4,
+              },
+            }
+          )
         );
       }
 
       // 4. Cartouche descriptif d'auteur
       if (cardRef.current) {
-        gsap.fromTo(
-          cardRef.current,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: container,
-              start: "top 65%",
-              toggleActions: "play none none reverse",
-            },
-          }
+        anims.push(
+          gsap.fromTo(
+            cardRef.current,
+            { opacity: 0, y: 50 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: container,
+                start: "top 65%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          )
         );
       }
+
+      return () => {
+        anims.forEach((anim) => {
+          anim.scrollTrigger?.kill();
+          anim.kill();
+        });
+      };
     },
     { scope: containerRef }
   );

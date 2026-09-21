@@ -16,6 +16,8 @@ export default function Preloader() {
       document.body.style.overflow = "hidden";
     }
 
+    let exitTl: gsap.core.Timeline | null = null;
+
     // Progression fluide du chargement des composants et assets
     const tl = gsap.timeline({
       onUpdate: () => {
@@ -24,7 +26,7 @@ export default function Preloader() {
       },
       onComplete: () => {
         // Animation du rideau d'ouverture luxueux vers le haut
-        const exitTl = gsap.timeline({
+        exitTl = gsap.timeline({
           onComplete: () => {
             if (typeof window !== "undefined") {
               window.dispatchEvent(new CustomEvent("lenis:start"));
@@ -57,6 +59,13 @@ export default function Preloader() {
 
     return () => {
       tl.kill();
+      if (exitTl) {
+        exitTl.kill();
+      }
+      if (typeof window !== "undefined") {
+        document.body.style.overflow = "";
+        window.dispatchEvent(new CustomEvent("lenis:start"));
+      }
     };
   }, []);
 

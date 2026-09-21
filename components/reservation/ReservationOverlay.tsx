@@ -64,6 +64,7 @@ export default function ReservationOverlay() {
   const magneticBtnRef = useRef<HTMLButtonElement>(null);
   const curtainPathRef = useRef<SVGPathElement>(null);
   const isClosingRef = useRef(false);
+  const closeTlRef = useRef<gsap.core.Timeline | null>(null);
 
   // Fermeture animée avec morphing de sortie du rideau vers le haut
   const handleClose = useCallback(() => {
@@ -88,9 +89,14 @@ export default function ReservationOverlay() {
       return;
     }
 
+    if (closeTlRef.current) {
+      closeTlRef.current.kill();
+    }
+
     const tl = gsap.timeline({
       onComplete: cleanup,
     });
+    closeTlRef.current = tl;
 
     // Disparition de la carte puis retrait fluide du drap vers le haut
     tl.to(card, {
@@ -115,6 +121,13 @@ export default function ReservationOverlay() {
         ease: "power3.out",
       });
   }, [closeReservation]);
+
+  // Nettoyage au démontage
+  useEffect(() => {
+    return () => {
+      if (closeTlRef.current) closeTlRef.current.kill();
+    };
+  }, []);
 
   // Verrouillage du scroll et animation "Effet Drap" (SVG Morph) à l'ouverture
   useEffect(() => {
@@ -212,6 +225,7 @@ export default function ReservationOverlay() {
     return () => {
       btn.removeEventListener("mousemove", onMouseMove);
       btn.removeEventListener("mouseleave", onMouseLeave);
+      gsap.killTweensOf(btn);
     };
   }, [isOpen, isSubmitted]);
 

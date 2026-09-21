@@ -25,22 +25,28 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Animation GSAP du menu overlay
+  // Animation GSAP du menu overlay avec cleanup strict
   useEffect(() => {
     if (!menuOverlayRef.current) return;
+
+    // Tuer tout tween en cours sur le menu pour éviter les conflits et fuites mémoire
+    gsap.killTweensOf(menuOverlayRef.current);
+    const validItems = menuItemsRef.current.filter(Boolean);
+    if (validItems.length > 0) gsap.killTweensOf(validItems);
+    if (menuInfoRef.current) gsap.killTweensOf(menuInfoRef.current);
+
+    const tl = gsap.timeline();
 
     if (isMenuOpen) {
       // Bloquer le scroll du body pendant que le menu est ouvert
       document.body.style.overflow = "hidden";
 
-      const tl = gsap.timeline();
       tl.to(menuOverlayRef.current, {
         autoAlpha: 1,
         duration: 0.45,
         ease: "power3.out",
       });
 
-      const validItems = menuItemsRef.current.filter(Boolean);
       if (validItems.length > 0) {
         tl.fromTo(
           validItems,
@@ -67,7 +73,6 @@ export default function Header() {
     } else {
       document.body.style.overflow = "";
 
-      const tl = gsap.timeline();
       tl.to(menuOverlayRef.current, {
         autoAlpha: 0,
         duration: 0.35,
@@ -76,6 +81,7 @@ export default function Header() {
     }
 
     return () => {
+      tl.kill();
       document.body.style.overflow = "";
     };
   }, [isMenuOpen]);

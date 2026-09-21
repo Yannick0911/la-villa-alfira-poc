@@ -66,8 +66,9 @@ export default function Hero() {
       );
 
       // 2. Parallaxe au scroll avec ScrollTrigger
+      let parallaxTween: gsap.core.Tween | null = null;
       if (imageRef.current && containerRef.current) {
-        gsap.to(imageRef.current, {
+        parallaxTween = gsap.to(imageRef.current, {
           yPercent: 18,
           ease: "none",
           scrollTrigger: {
@@ -78,6 +79,14 @@ export default function Hero() {
           },
         });
       }
+
+      return () => {
+        tl.kill();
+        if (parallaxTween) {
+          parallaxTween.scrollTrigger?.kill();
+          parallaxTween.kill();
+        }
+      };
     },
     { scope: containerRef }
   );

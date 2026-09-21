@@ -158,6 +158,7 @@ export default function CustomCursor() {
       window.removeEventListener("mouseup", onMouseUp);
       document.removeEventListener("mouseover", onMouseOver);
       document.removeEventListener("mouseout", onMouseOut);
+      gsap.killTweensOf([dot, ring]);
     };
   }, []);
 

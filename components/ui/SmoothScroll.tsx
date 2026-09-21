@@ -52,6 +52,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       window.removeEventListener("lenis:stop", handleStop);
       window.removeEventListener("lenis:start", handleStart);
       gsap.ticker.remove(updateTicker);
+      lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
       lenisRef.current = null;
     };
