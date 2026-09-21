@@ -13,10 +13,10 @@ export default function Header() {
   const menuItemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const menuInfoRef = useRef<HTMLDivElement>(null);
 
-  // Détection du scroll pour transition transparent -> solide / flouté
+  // Détection du scroll pour transition transparent -> solide / flouté (> 50px)
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -112,8 +112,8 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-out ${
           isScrolled
-            ? "bg-[#F9F8F5]/90 backdrop-blur-md py-4 border-b border-[#1B3B2B]/10 shadow-[0_4px_24px_rgba(27,59,43,0.03)]"
-            : "bg-transparent py-6 sm:py-8"
+            ? "bg-[#F9F8F5]/90 backdrop-blur-md py-4 border-b border-[#1B3B2B]/10 shadow-[0_4px_24px_rgba(27,59,43,0.03)] text-[#1B3B2B]"
+            : "bg-transparent py-6 sm:py-8 text-[#F9F8F5]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
@@ -123,13 +123,13 @@ export default function Header() {
               type="button"
               onClick={() => setIsMenuOpen(true)}
               aria-label="Ouvrir le menu de navigation"
-              className="group flex items-center gap-3.5 py-2 text-[#1B3B2B] hover:text-[#D4AF37] transition-colors duration-300 focus:outline-none"
+              className="group flex items-center gap-3.5 py-2 text-current hover:text-[#D4AF37] transition-colors duration-500 focus:outline-none cursor-pointer"
             >
-              {/* Icône Burger Vectorielle Minimaliste */}
+              {/* Icône Burger Vectorielle Minimaliste avec couleur héritée */}
               <div className="flex flex-col justify-center gap-1.5 w-6 h-5">
-                <span className="block h-[1.5px] w-6 bg-[#1B3B2B] group-hover:bg-[#D4AF37] group-hover:w-4 transition-all duration-300 ease-out origin-left" />
-                <span className="block h-[1.5px] w-4 bg-[#1B3B2B] group-hover:bg-[#D4AF37] group-hover:w-6 transition-all duration-300 ease-out" />
-                <span className="block h-[1.5px] w-5 bg-[#1B3B2B] group-hover:bg-[#D4AF37] transition-all duration-300 ease-out" />
+                <span className="block h-[1.5px] w-6 bg-current group-hover:bg-[#D4AF37] group-hover:w-4 transition-all duration-300 ease-out origin-left" />
+                <span className="block h-[1.5px] w-4 bg-current group-hover:bg-[#D4AF37] group-hover:w-6 transition-all duration-300 ease-out" />
+                <span className="block h-[1.5px] w-5 bg-current group-hover:bg-[#D4AF37] transition-all duration-300 ease-out" />
               </div>
               <span className="text-xs uppercase tracking-[0.25em] font-medium font-sans hidden sm:inline-block">
                 Menu
@@ -141,7 +141,7 @@ export default function Header() {
           <div className="flex-none text-center">
             <Link
               href="/"
-              className="group flex flex-col items-center justify-center focus:outline-none"
+              className="group flex flex-col items-center justify-center focus:outline-none text-current transition-colors duration-500"
             >
               {/* Emblème monogramme vectoriel minimaliste */}
               <svg
@@ -164,10 +164,14 @@ export default function Header() {
                 <line x1="2" y1="8" x2="8" y2="8" stroke="currentColor" strokeWidth="0.8" />
                 <line x1="20" y1="8" x2="26" y2="8" stroke="currentColor" strokeWidth="0.8" />
               </svg>
-              <span className="font-serif text-xl sm:text-2xl lg:text-3xl text-[#1B3B2B] tracking-[0.22em] font-normal leading-tight">
+              <span className="font-serif text-xl sm:text-2xl lg:text-3xl tracking-[0.22em] font-normal leading-tight text-current">
                 LA VILLA ALFIRA
               </span>
-              <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.35em] text-[#1B3B2B]/70 font-sans mt-0.5 group-hover:text-[#D4AF37] transition-colors duration-300">
+              <span
+                className={`text-[8px] sm:text-[9px] uppercase tracking-[0.35em] font-sans mt-0.5 group-hover:text-[#D4AF37] transition-colors duration-500 ${
+                  isScrolled ? "text-[#1B3B2B]/70" : "text-[#F9F8F5]/80"
+                }`}
+              >
                 Haute Gastronomie • Abidjan
               </span>
             </Link>
@@ -178,7 +182,11 @@ export default function Header() {
             <button
               type="button"
               onClick={() => openReservation()}
-              className="relative inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 text-xs uppercase tracking-[0.22em] font-medium font-sans text-[#1B3B2B] border border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37] hover:text-[#12271C] transition-all duration-400 ease-out shadow-[0_2px_12px_rgba(212,175,55,0.12)] group overflow-hidden cursor-pointer"
+              className={`relative inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 text-xs uppercase tracking-[0.22em] font-medium font-sans border border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#12271C] transition-all duration-500 ease-out group overflow-hidden cursor-pointer ${
+                isScrolled
+                  ? "text-[#1B3B2B] bg-[#D4AF37]/10 shadow-[0_2px_12px_rgba(212,175,55,0.12)]"
+                  : "text-[#F9F8F5] bg-[#D4AF37]/20 shadow-[0_2px_16px_rgba(212,175,55,0.25)]"
+              }`}
             >
               <span className="relative z-10 flex items-center gap-2">
                 <span>Réserver</span>
