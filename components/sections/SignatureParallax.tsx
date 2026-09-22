@@ -184,8 +184,8 @@ export default function SignatureParallax() {
           {/* Arche architecturale encadrant le verre signature */}
           <div className="relative w-full h-full rounded-t-full rounded-b-[40px] overflow-hidden border border-[#D4AF37]/50 shadow-[0_35px_80px_rgba(27,59,43,0.3)] bg-gradient-to-b from-[#12271C]/10 to-[#12271C]/80">
             <Image
-              src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=1200"
-              alt="L'Élixir Tellurique de Man - Dégustation d'exception"
+              src="/images/elixir-cocktail-main.jpg"
+              alt="Verre signature de l'Élixir Tellurique de Man tenu à la main, à La Villa Alfira"
               fill
               sizes="(max-width: 768px) 256px, (max-width: 1024px) 320px, 384px"
               className="object-cover object-center transform scale-105 group-hover:scale-110 transition-transform duration-1000 ease-out"

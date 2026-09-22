@@ -50,8 +50,8 @@ const wallBlocks: MenuItem[] = [
       "Arrivage quotidien du littoral de Grand-Bassam et San-Pédro. Lotte côtière et gambas royales saisies sur braises de bois d'acajou, nage réduite au combava et piment végétarien confit.",
     price: "Menu en 7 temps • 85 000 FCFA",
     image:
-      "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&q=80&w=1200",
-    alt: "Assiette gastronomique de poisson noble et émulsion aux épices",
+      "/images/prep-viande-domaine.jpg",
+    alt: "Mains du chef préparant une pièce noble en cuisine, dressage minutieux avant service",
     highlights: ["Criée Côtière Directe", "Braises de Bois d'Acajou", "Nage Réduite au Combava"],
   },
   {
@@ -208,7 +208,7 @@ export default function FeaturedMenu() {
       aria-label="Trilogies gastronomiques d'exception"
       className="relative w-full h-screen min-h-[700px] max-h-[1080px] bg-[#F9F8F5] text-[#1B3B2B] flex flex-col justify-between py-6 sm:py-8 lg:py-10 px-4 sm:px-8 lg:px-14 select-none overflow-hidden"
     >
-      {/* Vidéo d'ambiance en coulisses (préparation & dressage), en fond très discret derrière la pile de cartes */}
+      {/* Vidéo d'ambiance en coulisses (préparation & dressage) en fond de la pile de cartes : mix-blend-multiply pour rester pleinement visible sur le fond clair, sans opacité plate qui la délaverait */}
       <video
         aria-hidden="true"
         autoPlay
@@ -216,7 +216,7 @@ export default function FeaturedMenu() {
         muted
         playsInline
         preload="none"
-        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.07] motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-90 motion-reduce:hidden"
       >
         <source src="/videos/preparation-signature.mp4" type="video/mp4" />
       </video>
