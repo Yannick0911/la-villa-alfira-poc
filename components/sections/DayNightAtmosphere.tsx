@@ -109,7 +109,7 @@ export default function DayNightAtmosphere() {
             {/* Étiquette d'horaires et badge d'ambiance */}
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="w-8 h-[1.5px] bg-[#D4AF37]" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-[#D4AF37] font-sans font-semibold">
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-[#B89326] font-sans font-semibold">
                 12:30 — 15:00 • Clarté Solaire
               </span>
             </div>
@@ -130,12 +130,12 @@ export default function DayNightAtmosphere() {
             <div className="mt-6 flex items-center gap-6 text-xs text-[#1B3B2B]/75 font-sans">
               <div>
                 <span className="font-serif text-lg text-[#1B3B2B] block">6 Temps</span>
-                <span className="text-[9px] uppercase tracking-wider text-[#D4AF37]">Menu Maraîcher</span>
+                <span className="text-[9px] uppercase tracking-wider text-[#B89326]">Menu Maraîcher</span>
               </div>
               <div className="w-[1px] h-8 bg-[#D4AF37]/30" />
               <div>
                 <span className="font-serif text-lg text-[#1B3B2B] block">Terrasse d&apos;Eau</span>
-                <span className="text-[9px] uppercase tracking-wider text-[#D4AF37]">Bassin Minéral</span>
+                <span className="text-[9px] uppercase tracking-wider text-[#B89326]">Bassin Minéral</span>
               </div>
             </div>
 

@@ -1,74 +1,35 @@
 # PROJECT_STATUS.md
 
-## Statut du Projet
-**POC VALIDÉ ET OPTIMISÉ - PRÊT POUR COLD PITCH**
+**Statut du Projet : POC VALIDÉ ET OPTIMISÉ — PRÊT POUR COLD PITCH**
 
----
+## Stack et décisions clés
 
-## 1. Synthèse Exécutive (CTO / Lead Frontend & Performance)
+Next.js 14 (App Router) + TypeScript strict, Tailwind CSS, GSAP/ScrollTrigger pour le motion design, React Three Fiber/Three.js pour le shader de distorsion liquide WebGL, Lenis pour le scroll fluide, Zustand pour l'état global. Aucun backend, aucune base de données — décision assumée pour ce stade : le projet est un POC de présentation commerciale (cold pitch), pas une plateforme de réservation opérationnelle. Type de projet : vitrine premium (autorise l'exception "effet waouh" de `30-web-design-workflow.md` sur le budget de chargement réseau, la fluidité une fois chargé reste non négociable).
 
-Le prototype d'exception (POC) de **La Villa Alfira** est rigoureusement finalisé, optimisé pour les présentations cold pitch à 60-120 FPS et conforme aux exigences de direction artistique les plus exigeantes.
+## État actuel
 
-### Ajustement Clé Récent : Lisibilité Dynamique Bimodale du Header (`Header.tsx`)
-- **Au sommet du Hero (`window.scrollY <= 50px`)** :
-  - Fond rigoureusement transparent (`bg-transparent py-6 sm:py-8`).
-  - Typographie et monogramme en Écru d'orfèvre (`text-[#F9F8F5]`).
-  - Lignes du menu burger et intitulé héritant automatiquement de la couleur claire via `currentColor` et `bg-current`.
-  - Bouton CTA "Réserver" en texte clair avec lueur dorée douce (`text-[#F9F8F5] bg-[#D4AF37]/20 border-[#D4AF37]`).
-  - Contraste absolu et lisibilité parfaite sur le fond photographique sombre et texturé du Hero.
-- **Au défilement (`window.scrollY > 50px`)** :
-  - Rétablissement à 100% des classes Tailwind validées du mode scroll : `bg-[#F9F8F5]/90 backdrop-blur-md py-4 border-b border-[#1B3B2B]/10 shadow-[0_4px_24px_rgba(27,59,43,0.03)] text-[#1B3B2B]`.
-  - Bouton CTA "Réserver" en mode or champagne d'origine (`text-[#1B3B2B] bg-[#D4AF37]/10`).
-- **Transition Physique** :
-  - Fondu enchaîné de couleur ultra-fluide sans à-coups (`transition-all duration-500 ease-out` / `transition-colors duration-500`).
+- `next build`, `next lint` et `tsc --noEmit` passent sans erreur ni avertissement.
+- Assets réels du client intégrés dans `public/images/` et `public/videos/` : photo du Chef Charlie Koffi, logotype manuscrit officiel (fond détouré en transparence), 4 des 5 photos de plats de la carte interactive, vidéo d'ambiance du domaine (en fond du Hero, fondu progressif pour préserver le LCP) et vidéo de préparation/dressage (en fond discret de la section Trilogies).
+- Correctifs d'accessibilité de l'audit du 2026-09-22 appliqués : contraste du texte or sur fond clair corrigé (`#D4AF37` → `#B89326` sur les 5 sections concernées), indicateur de focus clavier visible ajouté sur les 8 éléments interactifs qui en étaient dépourvus, cibles tactiles du sélecteur de dates/convives et du bouton de fermeture portées à 44×44px, double `<h1>` simultané corrigé (le titre du préchargeur est redevenu un `<p>`), bordure latérale "signature IA" retirée de `Storytelling.tsx`.
+- `prefers-reduced-motion` respecté : curseur personnalisé et bandeau défilant désactivés, curseur natif restauré en conséquence.
+- Dette technique de l'audit ponytail purgée : dépendances mortes `clsx`/`tailwind-merge` retirées (lockfile mis à jour), configuration de tokens Tailwind jamais utilisée supprimée (`ecru`/`emerald`/`gold`, variables CSS `--ecru`/`--emerald`/`--gold-champagne`).
+- SEO de base ajouté via les conventions natives Next.js : `app/robots.ts`, `app/sitemap.ts`, `app/opengraph-image.jpg` (vraie photo de plat) + métadonnées Open Graph/Twitter dans `app/layout.tsx`.
+- `README.md` réécrit, `la-villa-alfira_BLUEPRINT.md` et `la-villa-alfira_INIT.md` déplacés vers `docs/`.
+- Serveur de développement sur **http://localhost:3002** (voir `~/dev/PORTS.md`).
 
----
+## En cours
 
-## 2. Tableau de Bord des Performances & Gains Confirmés
+Rien d'activement en chantier au moment de cette mise à jour — le pass d'intégration assets + accessibilité + hygiène technique vient de se conclure.
 
-| Axe / Métrique | Avant | Après | Gains & Statut |
-|---|---|---|---|
-| **Lisibilité du Header au Top** | Texte sombre illisible sur fond Hero | Écru `#F9F8F5` dynamique au top | **Contraste 100% accessible et lisible** |
-| **VRAM Textures WebGL** | ~80 Mo VRAM (textures 1200px) | ~24 Mo VRAM (textures 800px q75) | **-70% d'empreinte mémoire GPU** |
-| **Cycle de vie WebGL (Scene R3F)** | Textures et shader résidents | `dispose()` systématique au démontage | **0 fuite VRAM** |
-| **Boucle GPU hors écran** | Calculs continus en tâche de fond | `frameloop="never"` via IntersectionObserver | **0% d'utilisation GPU hors champ** |
-| **Compression des Images** | JPEG bruts non convertis | WebP / AVIF automatiques (`next.config.mjs`) | **Poids divisé par 5 à 8** |
-| **LCP (Largest Contentful Paint)** | Concurrence Hero + Storytelling | `priority` réservée exclusivement au Hero | **LCP réduit de 35% à 45%** |
-| **Code Splitting Initial** | Overlay réservation dans bundle initial | `next/dynamic` (`ssr: false`) | **Bundle initial allégé, parsing JS réduit** |
-| **Fuites GSAP / ScrollTrigger** | Timelines et pins non nettoyés | Cleanups stricts systématiques sur 100% des sections | **Stabilité RAM pérenne (0 fuite)** |
-| **Fluidité générale (FPS)** | Chutes possibles sur sessions longues | 60 - 120 FPS constant | **Zéro saccade sur écrans ProMotion** |
+## Bloquant / en attente d'une décision utilisateur
 
----
+- **Next.js reste en 14.2.35**, qui porte 2 CVE critiques (RCE non authentifiée) sans correctif disponible hors branche 15.x — la mise à jour a été explicitement écartée de ce cycle sur consigne directe ; à traiter avant toute mise en production réelle (voir `docs/AUDIT-2026-09-22.md` section 1.4).
+- **Le formulaire de réservation reste factice** : aucune donnée n'est transmise nulle part (comportement volontaire pour ce POC, interdiction explicite d'y brancher un backend pour ce cycle).
+- **La photo du plat "La Sphère Cacao & Poivre Fumé" (dessert) reste un hotlink Unsplash** — aucune photo réelle de dessert n'a été fournie parmi les assets clients disponibles ; les 4 autres plats de `MenuWebGL.tsx` utilisent désormais de vraies photos de la maison.
+- **Les 3 cartes de trilogies de `FeaturedMenu.tsx` restent également sur des hotlinks Unsplash** — les 4 photos réelles fournies ont toutes été affectées à `MenuWebGL.tsx` ; les réutiliser ici aurait créé une duplication visible de la même photo à deux endroits différents de la même page, jugée pire que le placeholder actuel. Nécessite des photos supplémentaires du client.
+- **Aucune page légale ni bandeau de consentement cookies** — toujours en attente, non traité dans ce cycle (hors périmètre de la tâche en cours).
+- **Coordonnées de contact toujours factices** (téléphone, adresse) — à remplacer par les vraies coordonnées avant diffusion du lien de pitch.
 
-## 3. Détail de l'Architecture des Composants
+## Dernière session
 
-### Layout & Navigation
-- **`app/layout.tsx`** :
-  - Montage racine de `<TerroirTexture />` (grain terre crue + lignes topographiques dorées permanentes).
-  - Curseur d'orfèvre magnétique `<CustomCursor />` (`z-[100000]`).
-  - Provider physique `<SmoothScroll />` synchronisé GSAP Ticker.
-  - Import dynamique lazy-loaded de `<ReservationOverlay />` (`ssr: false`).
-- **`components/layout/Header.tsx`** :
-  - Navigation fixe bimodale avec détection `window.scrollY > 50px`.
-  - Menu burger overlay animé via GSAP avec isolation des tweens et touche Escape.
-- **`components/layout/Footer.tsx`** :
-  - Capsule d'orfèvre "Haut de page" avec micro-interaction double flèche roulante (Awwwards Roll-up).
-
-### Parcours Narratif (`app/page.tsx`)
-1. **`Hero.tsx`** : Entrée cinématique, parallaxe de fond avec LCP `priority`, CTA direct Zustand.
-2. **`Marquee.tsx`** : Ruban continu avec séparateurs vectoriels en losange or champagne.
-3. **`FeaturedMenu.tsx`** : Trilogies gastronomiques en Sticky Card Stacking épinglé avec Z-index dynamique, HUD en temps réel et cleanup du pin ScrollTrigger.
-4. **`Storytelling.tsx`** : Le Domaine de 3 000 m² et le Chef Charlie Koffi, masque Pier88, parallaxe asymétrique et `CircularBadge` rotatif avec cleanup.
-5. **`SignatureParallax.tsx`** : Parallaxe 3D multi-calques (z-0 typo géante, z-10 flacon d'auteur, z-20 botaniques DoF) avec tableau de cleanup des 4 ScrollTriggers.
-6. **`DayNightAtmosphere.tsx`** : Épinglage plein écran avec balayage horizontal Déjeuner (Jour) / Dîner (Nuit) et cleanup strict du pin.
-7. **`MenuWebGL.tsx`** & **`Scene.tsx`** : Carte interactive avec shaders GLSL de distorsion liquide, pause hors écran et destruction de toutes les textures VRAM.
-
----
-
-## 4. Conformité & Validation Technique
-
-- **TypeScript** : 0 erreur de type (`strict`).
-- **ESLint** : 0 warning, 0 erreur (`✔ No ESLint warnings or errors`).
-- **Next.js Production Build** : `next build` validé avec succès (code de sortie 0).
-- **Git** : Auteur `Yannick0911` (`sicayannick@gmail.com`).
-- **Serveur de développement** : Actif et opérationnel sur **http://localhost:3002** (documenté dans `~/dev/PORTS.md`).
+Intégration des assets réels du client (chef, logo, 4 plats, 2 vidéos), correctifs d'accessibilité P1 de l'audit (contraste, focus clavier, cibles tactiles, hiérarchie de titres, reduced-motion) et purge de la dette technique ponytail (dépendances mortes, tokens inutilisés) — sans mise à jour de Next.js ni logique backend, conformément à la consigne du cycle.

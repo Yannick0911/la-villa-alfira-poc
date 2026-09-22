@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Villa Alfira
 
-## Getting Started
+Site vitrine POC pour La Villa Alfira, restaurant gastronomique d'exception à Cocody, Abidjan. Expérience premium à forte identité visuelle : storytelling du domaine et du Chef, carte interactive en distorsion WebGL, parallaxe 3D, transition jour/nuit, et portail de réservation immersif.
 
-First, run the development server:
+**Statut** : POC pour cold pitch commercial. Le formulaire de réservation est fonctionnel côté interface mais ne transmet aucune donnée (aucun backend n'est branché à ce stade — voir `PROJECT_STATUS.md`).
+
+## Stack technique
+
+- [Next.js 14](https://nextjs.org) (App Router) + TypeScript strict
+- [Tailwind CSS](https://tailwindcss.com)
+- [GSAP](https://gsap.com) + ScrollTrigger pour les animations au scroll
+- [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) / Three.js pour le shader de distorsion liquide WebGL
+- [Lenis](https://lenis.darkroom.engineering) pour le défilement fluide
+- [Zustand](https://zustand-demo.pmnd.rs) pour l'état global (portail de réservation)
+
+## Installation et lancement local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le serveur de développement démarre sur [http://localhost:3002](http://localhost:3002) (port fixé dans `package.json`, voir `~/dev/PORTS.md` pour le registre partagé entre projets).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Autres commandes disponibles :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm build   # build de production
+pnpm start   # sert le build de production
+pnpm lint    # ESLint (next/core-web-vitals + next/typescript)
+```
 
-## Learn More
+## Structure du projet
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                  Layout racine, page unique, metadata SEO (robots.ts, sitemap.ts, opengraph-image.jpg)
+components/
+  layout/              Header, Footer
+  sections/            Sections de la page (Hero, Storytelling, MenuWebGL, ...)
+  reservation/         Portail de réservation (overlay, sélecteurs)
+  ui/                  Curseur custom, préchargeur, marquee, texture d'arrière-plan
+  webgl/               Scène et shader de distorsion liquide (React Three Fiber)
+store/                 Store Zustand (état du portail de réservation)
+public/images/         Photographies réelles du restaurant (chef, plats, logo)
+public/videos/         Vidéos d'ambiance et de préparation
+docs/                  Documentation de suivi et rapports d'audit
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Déploiement
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pas encore déployé en ligne — POC en préparation pour présentation commerciale.

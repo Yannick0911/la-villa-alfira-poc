@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { useReservationStore } from "@/store/reservationStore";
 
@@ -123,7 +124,7 @@ export default function Header() {
               type="button"
               onClick={() => setIsMenuOpen(true)}
               aria-label="Ouvrir le menu de navigation"
-              className="group flex items-center gap-3.5 py-2 text-current hover:text-[#D4AF37] transition-colors duration-500 focus:outline-none cursor-pointer"
+              className="group flex items-center gap-3.5 py-2 min-h-[44px] text-current hover:text-[#D4AF37] transition-colors duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-sm cursor-pointer"
             >
               {/* Icône Burger Vectorielle Minimaliste avec couleur héritée */}
               <div className="flex flex-col justify-center gap-1.5 w-6 h-5">
@@ -141,29 +142,17 @@ export default function Header() {
           <div className="flex-none text-center">
             <Link
               href="/"
-              className="group flex flex-col items-center justify-center focus:outline-none text-current transition-colors duration-500"
+              className="group flex flex-col items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-sm text-current transition-colors duration-500"
             >
-              {/* Emblème monogramme vectoriel minimaliste */}
-              <svg
-                width="28"
-                height="18"
-                viewBox="0 0 28 18"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="mb-1 text-[#D4AF37] transition-transform duration-500 group-hover:scale-105"
+              {/* Emblème : logotype manuscrit réel de La Villa Alfira */}
+              <Image
+                src="/images/logo.png"
+                alt=""
+                width={40}
+                height={40}
                 aria-hidden="true"
-              >
-                <path
-                  d="M14 1L18 8L14 15L10 8L14 1Z"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle cx="14" cy="8" r="1.5" fill="currentColor" />
-                <line x1="2" y1="8" x2="8" y2="8" stroke="currentColor" strokeWidth="0.8" />
-                <line x1="20" y1="8" x2="26" y2="8" stroke="currentColor" strokeWidth="0.8" />
-              </svg>
+                className="mb-1 h-7 w-7 sm:h-8 sm:w-8 object-contain transition-transform duration-500 group-hover:scale-105"
+              />
               <span className="font-serif text-xl sm:text-2xl lg:text-3xl tracking-[0.22em] font-normal leading-tight text-current">
                 LA VILLA ALFIRA
               </span>
@@ -239,7 +228,7 @@ export default function Header() {
             type="button"
             onClick={() => setIsMenuOpen(false)}
             aria-label="Fermer le menu"
-            className="group flex items-center gap-2.5 text-[#F9F8F5] hover:text-[#D4AF37] transition-colors duration-300 focus:outline-none"
+            className="group flex items-center gap-2.5 min-h-[44px] text-[#F9F8F5] hover:text-[#D4AF37] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12271C] rounded-sm"
           >
             <span className="text-xs uppercase tracking-[0.25em] font-sans hidden sm:inline-block">
               Fermer

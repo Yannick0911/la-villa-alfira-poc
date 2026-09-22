@@ -2,15 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #F9F8F5;
-  --foreground: #1B3B2B;
-  --ecru: #F9F8F5;
-  --emerald: #1B3B2B;
-  --emerald-dark: #12271C;
-  --gold-champagne: #D4AF37;
-}
-
 @import "lenis/dist/lenis.css";
 
 html {
@@ -25,8 +16,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Masquage du curseur natif uniquement sur les interfaces avec pointeur fin (souris / trackpad) */
-@media (hover: hover) and (pointer: fine) {
+/* Masquage du curseur natif uniquement sur les interfaces avec pointeur fin (souris / trackpad),
+   et seulement si l'utilisateur n'a pas demandé de réduire les animations : le curseur custom
+   (CustomCursor.tsx) se désactive lui-même dans ce cas, le curseur natif doit alors rester visible. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   *, *::before, *::after {
     cursor: none !important;
   }
@@ -145,4 +138,10 @@ body {
 
 .animate-marquee-track:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-track {
+    animation: none;
+  }
 }

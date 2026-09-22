@@ -155,7 +155,7 @@ export default function GuestSelector({ value, onChange }: GuestSelectorProps) {
       </div>
 
       {/* Sélecteur de boutons rapides (1 à 8) */}
-      <div className="flex items-center gap-1.5 sm:gap-2 mt-3.5">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-3.5">
         {Array.from({ length: 8 }, (_, i) => i + 1).map((num) => {
           const isSelected = num === value;
           return (
@@ -163,7 +163,7 @@ export default function GuestSelector({ value, onChange }: GuestSelectorProps) {
               key={num}
               type="button"
               onClick={() => onChange(num)}
-              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full text-xs font-sans transition-all duration-300 flex items-center justify-center focus:outline-none ${
+              className={`w-11 h-11 rounded-full text-xs font-sans transition-all duration-300 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12271C] ${
                 isSelected
                   ? "bg-[#D4AF37] text-[#12271C] font-semibold scale-110 shadow-[0_0_12px_rgba(212,175,55,0.4)]"
                   : "bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37]/20 hover:text-[#D4AF37] border border-[#D4AF37]/20"

@@ -312,7 +312,7 @@ export default function ReservationOverlay() {
         <button
           type="button"
           onClick={handleClose}
-          className="group absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#D4AF37]/35 bg-[#1B3B2B]/40 hover:bg-[#D4AF37] hover:text-[#12271C] transition-all duration-300 flex items-center justify-center text-[#D4AF37] z-20 focus:outline-none"
+          className="group absolute top-4 right-4 sm:top-5 sm:right-5 w-11 h-11 rounded-full border border-[#D4AF37]/35 bg-[#1B3B2B]/40 hover:bg-[#D4AF37] hover:text-[#12271C] transition-all duration-300 flex items-center justify-center text-[#D4AF37] z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12271C]"
           aria-label="Fermer la fenêtre de réservation"
         >
           <span className="text-base sm:text-lg transition-transform duration-300 group-hover:rotate-90">
@@ -411,7 +411,7 @@ export default function ReservationOverlay() {
                       key={exp.id}
                       type="button"
                       onClick={() => setSelectedExperience(exp.id)}
-                      className={`p-3 rounded-lg border text-left transition-all duration-300 focus:outline-none ${
+                      className={`p-3 rounded-lg border text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12271C] ${
                         isSelected
                           ? "bg-[#D4AF37]/15 border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.2)]"
                           : "bg-[#1B3B2B]/30 border-[#D4AF37]/20 hover:border-[#D4AF37]/50"

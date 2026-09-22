@@ -89,7 +89,7 @@ export default function TimePicker({
             <button
               type="button"
               onClick={() => scrollDates("left")}
-              className="w-6 h-6 rounded-full bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37] hover:text-[#12271C] transition-colors duration-200 flex items-center justify-center text-xs"
+              className="w-11 h-11 rounded-full bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37] hover:text-[#12271C] transition-colors duration-200 flex items-center justify-center text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12271C]"
               aria-label="Dates précédentes"
             >
               ←
@@ -97,7 +97,7 @@ export default function TimePicker({
             <button
               type="button"
               onClick={() => scrollDates("right")}
-              className="w-6 h-6 rounded-full bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37] hover:text-[#12271C] transition-colors duration-200 flex items-center justify-center text-xs"
+              className="w-11 h-11 rounded-full bg-[#1B3B2B]/60 text-[#F9F8F5]/80 hover:bg-[#D4AF37] hover:text-[#12271C] transition-colors duration-200 flex items-center justify-center text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12271C]"
               aria-label="Dates suivantes"
             >
               →
@@ -137,7 +137,7 @@ export default function TimePicker({
                 key={item.dateStr}
                 type="button"
                 onClick={() => onDateChange(item.dateStr)}
-                className={`flex-shrink-0 w-14 sm:w-16 py-2 sm:py-2.5 rounded-lg border transition-all duration-300 flex flex-col items-center justify-center focus:outline-none ${
+                className={`flex-shrink-0 w-14 sm:w-16 py-2 sm:py-2.5 rounded-lg border transition-all duration-300 flex flex-col items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12271C] ${
                   isSelected
                     ? "bg-[#D4AF37] text-[#12271C] border-[#D4AF37] shadow-[0_4px_16px_rgba(212,175,55,0.35)] scale-105 font-medium"
                     : "bg-[#1B3B2B]/50 text-[#F9F8F5]/80 border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:bg-[#1B3B2B]/90"

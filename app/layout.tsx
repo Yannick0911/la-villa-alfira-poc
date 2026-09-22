@@ -28,9 +28,23 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lavilla-alfira.com"),
   title: "La Villa Alfira | Haute Gastronomie • Abidjan",
   description:
     "Restaurant gastronomique d'exception au cœur d'Abidjan. Une table d'auteur où terroirs africains et haute gastronomie se rencontrent.",
+  openGraph: {
+    title: "La Villa Alfira | Haute Gastronomie • Abidjan",
+    description:
+      "Restaurant gastronomique d'exception au cœur d'Abidjan. Une table d'auteur où terroirs africains et haute gastronomie se rencontrent.",
+    locale: "fr_FR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "La Villa Alfira | Haute Gastronomie • Abidjan",
+    description:
+      "Restaurant gastronomique d'exception au cœur d'Abidjan. Une table d'auteur où terroirs africains et haute gastronomie se rencontrent.",
+  },
 };
 
 export default function RootLayout({

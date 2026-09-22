@@ -8,10 +8,11 @@ export default function CustomCursor() {
   const cursorRingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Désactiver le curseur custom sur les écrans tactiles / mobiles
+    // Désactiver le curseur custom sur les écrans tactiles / mobiles, et si l'utilisateur préfère réduire les animations
     if (
       typeof window === "undefined" ||
       window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       "ontouchstart" in window
     ) {
       return;

@@ -34,3 +34,6 @@ pnpm-debug.log*
 
 # Dossier brut d'extraction (images de reference, blueprint.md deja copie a la racine)
 gucciosteria_com_en/
+
+# Dossier brut d'assets clients (fichiers sources bruts, deja tries/renommes dans public/)
+image-insta-/

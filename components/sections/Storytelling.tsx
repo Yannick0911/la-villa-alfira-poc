@@ -177,7 +177,7 @@ export default function Storytelling() {
             {/* Eyebrow or champagne */}
             <div className="story-anim-item inline-flex items-center gap-3 mb-4">
               <span className="w-8 h-[1px] bg-[#D4AF37]" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.32em] text-[#D4AF37] font-sans font-medium">
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.32em] text-[#B89326] font-sans font-medium">
                 Le Domaine & La Terre
               </span>
             </div>
@@ -198,11 +198,11 @@ export default function Storytelling() {
             </p>
 
             {/* Citation & Manifeste Culinaire */}
-            <div className="story-anim-item mt-8 p-6 rounded-sm bg-[#F0EDE6]/80 border-l-2 border-[#D4AF37] shadow-[0_10px_30px_rgba(27,59,43,0.03)]">
+            <div className="story-anim-item mt-8 p-6 rounded-sm bg-[#F0EDE6]/80 border-t border-[#D4AF37]/60 shadow-[0_10px_30px_rgba(27,59,43,0.03)]">
               <blockquote className="font-serif italic text-base sm:text-lg text-[#1B3B2B] leading-relaxed">
                 « Cuisiner ici, c&apos;est écouter ce que la terre ivoirienne murmure à l&apos;aube et l&apos;offrir dans son éclat le plus pur. »
               </blockquote>
-              <div className="mt-3 flex items-center justify-between text-xs tracking-wider uppercase font-sans text-[#D4AF37]">
+              <div className="mt-3 flex items-center justify-between text-xs tracking-wider uppercase font-sans text-[#B89326]">
                 <span className="font-medium">Charlie Koffi</span>
                 <span className="text-[#1B3B2B]/50 text-[10px]">Chef Propriétaire</span>
               </div>
@@ -212,7 +212,7 @@ export default function Storytelling() {
             <div className="story-anim-item grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-[#D4AF37]/25">
               <div>
                 <span className="block font-serif text-2xl sm:text-3xl text-[#1B3B2B] font-normal">
-                  3 000<span className="text-sm font-sans text-[#D4AF37]">m²</span>
+                  3 000<span className="text-sm font-sans text-[#B89326]">m²</span>
                 </span>
                 <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#1B3B2B]/60 font-sans mt-1 block">
                   Éden Vivant
@@ -220,7 +220,7 @@ export default function Storytelling() {
               </div>
               <div>
                 <span className="block font-serif text-2xl sm:text-3xl text-[#1B3B2B] font-normal">
-                  100<span className="text-sm font-sans text-[#D4AF37]">%</span>
+                  100<span className="text-sm font-sans text-[#B89326]">%</span>
                 </span>
                 <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#1B3B2B]/60 font-sans mt-1 block">
                   Permaculture
@@ -228,7 +228,7 @@ export default function Storytelling() {
               </div>
               <div>
                 <span className="block font-serif text-2xl sm:text-3xl text-[#1B3B2B] font-normal">
-                  0<span className="text-sm font-sans text-[#D4AF37]">km</span>
+                  0<span className="text-sm font-sans text-[#B89326]">km</span>
                 </span>
                 <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#1B3B2B]/60 font-sans mt-1 block">
                   Terre à l&apos;Assiette
@@ -240,7 +240,7 @@ export default function Storytelling() {
             <div className="story-anim-item mt-10">
               <Link
                 href="#domaine-details"
-                className="group inline-flex items-center gap-4 py-2 text-[#1B3B2B] hover:text-[#D4AF37] transition-colors duration-300 focus:outline-none"
+                className="group inline-flex items-center gap-4 py-2 text-[#1B3B2B] hover:text-[#D4AF37] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F9F8F5]"
               >
                 <span className="blueprint-line-hover text-xs uppercase tracking-[0.25em] font-sans font-medium">
                   Découvrir la philosophie du Chef
@@ -310,11 +310,11 @@ export default function Storytelling() {
                 className="absolute -bottom-8 -left-4 sm:-bottom-12 sm:-left-10 w-44 sm:w-60 aspect-[3/4] rounded-t-full overflow-hidden shadow-[0_20px_50px_rgba(18,39,28,0.22)] border border-[#D4AF37]/45 bg-[#12271C] z-20 group"
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&q=80&w=800"
-                  alt="Chef Charlie Koffi et la précision du dressage gastronomique"
+                  src="/images/chef-charlie.jpg"
+                  alt="Chef Charlie Koffi flambant un dressage signature à La Villa Alfira"
                   fill
                   sizes="(max-width: 768px) 180px, 260px"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
+                  className="object-cover object-[center_25%] transition-transform duration-700 ease-out group-hover:scale-108"
                 />
 
                 {/* Voile d'ombrage raffiné */}

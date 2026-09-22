@@ -208,6 +208,19 @@ export default function FeaturedMenu() {
       aria-label="Trilogies gastronomiques d'exception"
       className="relative w-full h-screen min-h-[700px] max-h-[1080px] bg-[#F9F8F5] text-[#1B3B2B] flex flex-col justify-between py-6 sm:py-8 lg:py-10 px-4 sm:px-8 lg:px-14 select-none overflow-hidden"
     >
+      {/* Vidéo d'ambiance en coulisses (préparation & dressage), en fond très discret derrière la pile de cartes */}
+      <video
+        aria-hidden="true"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="none"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.07] motion-reduce:hidden"
+      >
+        <source src="/videos/preparation-signature.mp4" type="video/mp4" />
+      </video>
+
       {/* Texture minérale intégrée */}
       <div
         className="pointer-events-none absolute inset-0 bg-organic-noise opacity-25 mix-blend-multiply"
@@ -219,7 +232,7 @@ export default function FeaturedMenu() {
         <div>
           <div className="inline-flex items-center gap-2.5 mb-1.5">
             <span className="w-6 h-[1.5px] bg-[#D4AF37]" />
-            <span className="text-[10px] sm:text-xs uppercase tracking-[0.32em] text-[#D4AF37] font-sans font-semibold">
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.32em] text-[#B89326] font-sans font-semibold">
               L&apos;Harmonie des Terroirs
             </span>
           </div>
@@ -247,7 +260,7 @@ export default function FeaturedMenu() {
 
           <div className="h-4 w-[1px] bg-[#D4AF37]/30" />
 
-          <span className="font-serif text-sm sm:text-base text-[#D4AF37] tracking-wider">
+          <span className="font-serif text-sm sm:text-base text-[#B89326] tracking-wider">
             0{activeIndex + 1} / 03
           </span>
         </div>
@@ -300,7 +313,7 @@ export default function FeaturedMenu() {
               <div className="lg:w-7/12 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
                   {/* Eyebrow & Catégorie */}
-                  <div className="flex items-center gap-2.5 text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#D4AF37] font-sans font-semibold mb-2">
+                  <div className="flex items-center gap-2.5 text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#B89326] font-sans font-semibold mb-2">
                     <span>{block.eyebrow}</span>
                     <span className="w-3 h-[1px] bg-[#D4AF37]" />
                     <span className="text-[#1B3B2B]/60">{block.subtitle}</span>
@@ -333,7 +346,7 @@ export default function FeaturedMenu() {
                 {/* Tarif et CTA d'Expérience */}
                 <div className="pt-4 mt-4 border-t border-[#D4AF37]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#D4AF37] font-sans block">
+                    <span className="text-[10px] uppercase tracking-wider text-[#B89326] font-sans block">
                       Tarif par Convive
                     </span>
                     <span className="font-serif text-base sm:text-lg text-[#1B3B2B] font-medium">
@@ -360,7 +373,7 @@ export default function FeaturedMenu() {
 
       {/* 3. BAS DU STAGE : REPÈRE D'EXPLORATION & DÉFILEMENT */}
       <div className="relative z-20 w-full max-w-6xl mx-auto flex items-center justify-between pt-3 border-t border-[#D4AF37]/20 text-xs text-[#1B3B2B]/60 font-sans">
-        <span className="text-[10px] uppercase tracking-[0.22em] text-[#D4AF37] font-medium">
+        <span className="text-[10px] uppercase tracking-[0.22em] text-[#B89326] font-medium">
           Défilez pour superposer les menus
         </span>
 

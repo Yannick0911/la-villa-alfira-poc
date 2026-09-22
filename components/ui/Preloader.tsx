@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 
 export default function Preloader() {
@@ -104,17 +105,23 @@ export default function Preloader() {
         {/* Cœur central : Monogramme d'orfèvre */}
         <div className="flex flex-col items-center justify-center my-auto">
           <div className="relative flex items-center justify-center mb-6">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-[#D4AF37]/35 flex items-center justify-center animate-[spin_12s_linear_infinite]">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-[#D4AF37]/35 flex items-center justify-center animate-[spin_12s_linear_infinite] motion-reduce:animate-none">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
             </div>
-            <span className="absolute font-serif text-2xl sm:text-3xl font-normal text-[#D4AF37] tracking-widest">
-              VA
-            </span>
+            <Image
+              src="/images/logo.png"
+              alt=""
+              width={64}
+              height={64}
+              priority
+              className="absolute h-10 w-10 sm:h-12 sm:w-12 object-contain"
+            />
           </div>
 
-          <h1 className="font-serif text-xl sm:text-2xl lg:text-3xl text-[#F9F8F5] font-normal tracking-wide text-center">
+          {/* Écran de chargement transitoire : ce n'est pas le titre de la page (voir Hero.tsx pour le <h1>) */}
+          <p className="font-serif text-xl sm:text-2xl lg:text-3xl text-[#F9F8F5] font-normal tracking-wide text-center">
             La Villa Alfira
-          </h1>
+          </p>
           <p className="mt-2 text-xs sm:text-sm text-[#D4AF37] font-sans font-light tracking-[0.25em] uppercase text-center">
             Haute Gastronomie & Terroirs
           </p>

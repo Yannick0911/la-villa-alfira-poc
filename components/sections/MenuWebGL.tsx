@@ -40,8 +40,7 @@ const dishes: Dish[] = [
     description:
       "Attiéké croustillant toasté aux fèves de cacao de Divo, lamelles de truffe d'Afrique et beurre noisette infusé au thym du potager.",
     price: "28 000 FCFA",
-    image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=75&w=800",
+    image: "/images/dish-attieke-truffe.jpg",
   },
   {
     id: "langouste-braisee",
@@ -51,8 +50,7 @@ const dishes: Dish[] = [
     description:
       "Chair nacrée saisie sur braises d'acajou, nage réduite au combava, piment doux confit et tombée de jeunes pousses.",
     price: "42 000 FCFA",
-    image:
-      "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&q=75&w=800",
+    image: "/images/dish-langouste-royale.jpg",
   },
   {
     id: "pigeonneau-combava",
@@ -62,8 +60,7 @@ const dishes: Dish[] = [
     description:
       "Filets rôtis rosés, ballotine aux feuilles de manioc douces, jus court corsé au poivre sauvage de Likouala.",
     price: "35 000 FCFA",
-    image:
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=75&w=800",
+    image: "/images/dish-pigeonneau-combava.jpg",
   },
   {
     id: "merou-selim",
@@ -73,8 +70,7 @@ const dishes: Dish[] = [
     description:
       "Pavé laqué à l'huile vierge de palme rouge clarifiée, émulsion de fleurs de gombo et crumble de maïs blanc.",
     price: "32 000 FCFA",
-    image:
-      "https://images.unsplash.com/photo-1579027989536-b7b1f875659b?auto=format&fit=crop&q=75&w=800",
+    image: "/images/dish-merou-selim.jpg",
   },
   {
     id: "sphere-cacao",
@@ -183,7 +179,7 @@ export default function MenuWebGL() {
         <div className="max-w-2xl mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-3 mb-4">
             <span className="w-8 h-[1px] bg-[#D4AF37]" />
-            <span className="text-[10px] sm:text-xs uppercase tracking-[0.32em] text-[#D4AF37] font-sans font-medium">
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.32em] text-[#B89326] font-sans font-medium">
               Expérience Sensorielle Interactive
             </span>
           </div>
@@ -226,8 +222,8 @@ export default function MenuWebGL() {
                     <span
                       className={`text-xs sm:text-sm font-sans tracking-widest transition-colors duration-300 ${
                         isCurrent && isHovered
-                          ? "text-[#D4AF37] font-semibold"
-                          : "text-[#D4AF37]/70 font-normal"
+                          ? "text-[#B89326] font-semibold"
+                          : "text-[#B89326]/80 font-normal"
                       }`}
                     >
                       {dish.number}
@@ -256,7 +252,7 @@ export default function MenuWebGL() {
                     </span>
                     <span
                       className={`inline-block mt-1 text-[10px] uppercase tracking-widest font-sans transition-opacity duration-300 ${
-                        isCurrent && isHovered ? "opacity-100 text-[#D4AF37]" : "opacity-0"
+                        isCurrent && isHovered ? "opacity-100 text-[#B89326]" : "opacity-0"
                       }`}
                     >
                       Visualiser ✦

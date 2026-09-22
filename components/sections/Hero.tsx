@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -17,6 +17,7 @@ export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+  const [isVideoReady, setIsVideoReady] = useState(false);
 
   useGSAP(
     () => {
@@ -114,6 +115,22 @@ export default function Hero() {
             sizes="100vw"
             className="object-cover object-center filter brightness-[0.78] contrast-[1.06]"
           />
+
+          {/* Vidéo d'ambiance du domaine : rehausse le visuel une fois chargée, sans jamais retarder le LCP (l'image ci-dessus reste le premier affichage) */}
+          <video
+            aria-hidden="true"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onCanPlay={() => setIsVideoReady(true)}
+            className={`absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.78] contrast-[1.06] motion-reduce:hidden transition-opacity duration-[1200ms] ease-out ${
+              isVideoReady ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <source src="/videos/ambiance-domaine.mp4" type="video/mp4" />
+          </video>
         </div>
 
         {/* Voiles de contraste & dégradés haute gastronomie pour lisibilité absolue */}

@@ -211,7 +211,7 @@ export default function SignatureParallax() {
         >
           <div className="inline-flex items-center gap-2.5 mb-2.5">
             <span className="w-5 h-[1px] bg-[#D4AF37]" />
-            <span className="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] font-sans font-medium">
+            <span className="text-[10px] uppercase tracking-[0.3em] text-[#B89326] font-sans font-medium">
               Création Gastronomique
             </span>
             <span className="w-5 h-[1px] bg-[#D4AF37]" />
