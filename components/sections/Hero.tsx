@@ -123,9 +123,10 @@ export default function Hero() {
             loop
             muted
             playsInline
+            disablePictureInPicture
             preload="auto"
             onCanPlay={() => setIsVideoReady(true)}
-            className={`absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.78] contrast-[1.06] motion-reduce:hidden transition-opacity duration-[1200ms] ease-out ${
+            className={`pointer-events-none transform-gpu absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.78] contrast-[1.06] motion-reduce:hidden transition-opacity duration-[1200ms] ease-out ${
               isVideoReady ? "opacity-100" : "opacity-0"
             }`}
           >

@@ -8,27 +8,7 @@ export default function TerroirTexture() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none transform-gpu"
     >
-      {/* 1. Grain tactile "Terre Crue / Papier d'Art" ultra-léger */}
-      <svg
-        className="absolute inset-0 w-full h-full opacity-[0.035] mix-blend-multiply"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <filter id="terroirNoise">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.65"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 0.11   0 0 0 0 0.23   0 0 0 0 0.17  0 0 0 1 0"
-          />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#terroirNoise)" />
-      </svg>
-
-      {/* 2. Courbes topographiques du domaine (Lignes géologiques or champagne) */}
+      {/* 1. Courbes topographiques du domaine (Lignes géologiques or champagne) */}
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
@@ -47,7 +27,7 @@ export default function TerroirTexture() {
         <path d="M-100,810 C380,740 820,880 1230,790 C1480,720 1580,860 1600,830" />
       </svg>
 
-      {/* 3. Dégradé minéral de profondeur aux angles */}
+      {/* 2. Dégradé minéral de profondeur aux angles */}
       <div
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.035),transparent_60%)]"
         aria-hidden="true"

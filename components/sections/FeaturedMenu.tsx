@@ -215,8 +215,9 @@ export default function FeaturedMenu() {
         loop
         muted
         playsInline
+        disablePictureInPicture
         preload="none"
-        className="pointer-events-none absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-90 motion-reduce:hidden"
+        className="pointer-events-none transform-gpu absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-90 motion-reduce:hidden"
       >
         <source src="/videos/preparation-signature.mp4" type="video/mp4" />
       </video>

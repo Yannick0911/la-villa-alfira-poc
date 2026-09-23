@@ -113,7 +113,7 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-out ${
           isScrolled
-            ? "bg-[#F9F8F5]/90 backdrop-blur-md py-4 border-b border-[#1B3B2B]/10 shadow-[0_4px_24px_rgba(27,59,43,0.03)] text-[#1B3B2B]"
+            ? "bg-[#F9F8F5]/95 py-4 border-b border-[#1B3B2B]/10 shadow-[0_4px_24px_rgba(27,59,43,0.03)] text-[#1B3B2B]"
             : "bg-transparent py-6 sm:py-8 text-[#F9F8F5]"
         }`}
       >
