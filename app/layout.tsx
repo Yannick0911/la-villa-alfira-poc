@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
-import dynamic from "next/dynamic";
+import ReservationOverlay from "@/components/reservation/ReservationOverlayLazy";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import CustomCursor from "@/components/ui/CustomCursor";
 import Preloader from "@/components/ui/Preloader";
 import TerroirTexture from "@/components/ui/TerroirTexture";
-
-// Chargement différé du portail de réservation (non critique au premier affichage / LCP)
-const ReservationOverlay = dynamic(
-  () => import("@/components/reservation/ReservationOverlay"),
-  { ssr: false }
-);
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
