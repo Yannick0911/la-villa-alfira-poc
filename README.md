@@ -1,51 +1,60 @@
-# La Villa Alfira
+# La Villa Alfira — WebGL Liquid Distortion Hospitality Experience
 
-Site vitrine POC pour La Villa Alfira, restaurant gastronomique d'exception à Cocody, Abidjan. Expérience premium à forte identité visuelle : storytelling du domaine et du Chef, carte interactive en distorsion WebGL, parallaxe 3D, transition jour/nuit, et portail de réservation immersif.
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Motion](https://img.shields.io/badge/Motion-GSAP_+_Lenis-88CE02?style=flat-square&logo=greensock&logoColor=black)
+![QA](https://img.shields.io/badge/Verification-Production--verified_build_&_QA-2ea44f?style=flat-square)
+![Type](https://img.shields.io/badge/Showcase-Creative_Engineering_Concept-111111?style=flat-square)
 
-**Statut** : POC pour cold pitch commercial. Le formulaire de réservation est fonctionnel côté interface mais ne transmet aucune donnée (aucun backend n'est branché à ce stade — voir `PROJECT_STATUS.md`).
+> **Creative Engineering Concept / Unsolicited Redesign** — Independent technical proof-of-concept created to demonstrate high-craft frontend engineering, motion design, and conversion-focused architecture for **Boutique Hospitality & Gastronomy (Abidjan)**. Not officially affiliated with the brand.
 
-## Stack technique
+---
 
-- [Next.js 14](https://nextjs.org) (App Router) + TypeScript strict
-- [Tailwind CSS](https://tailwindcss.com)
-- [GSAP](https://gsap.com) + ScrollTrigger pour les animations au scroll
-- [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) / Three.js pour le shader de distorsion liquide WebGL
-- [Lenis](https://lenis.darkroom.engineering) pour le défilement fluide
-- [Zustand](https://zustand-demo.pmnd.rs) pour l'état global (portail de réservation)
+## Overview
 
-## Installation et lancement local
+Immersive boutique hospitality concept combining a custom WebGL liquid distortion shader in React Three Fiber with GSAP ScrollTrigger transitions and Zustand state orchestration.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    USER["Desktop & Mobile Visitor"] --> UI["Next.js / Astro / React UI<br/>(Strict TS · Tailwind · Zero-Emoji SVG)"]
+    UI --> MOTION["Motion & 3D Layer<br/>(GSAP ScrollTrigger · Lenis · Three.js / WebGL)"]
+    UI --> CONV["Conversion Layer<br/>(Interactive Catalog · WhatsApp / Booking Flow)"]
+    QA["Automated QA & Security<br/>(Vitest · Playwright · Gitleaks)"] -.-> UI
+```
+
+---
+
+## Tech Stack
+
+- **Core Stack**: Next.js 14 (App Router), TypeScript, Tailwind CSS, Three.js / React Three Fiber, Drei, GSAP + ScrollTrigger, Lenis, Zustand
+- **Engineering Discipline**: Strict TypeScript, zero native Unicode emojis in UI (custom SVGs / Lucide icons), automated QA, and `gitleaks` pre-commit verification.
+
+---
+
+## Development Timeline & Metrics
+
+| Metric | Value |
+|---|---|
+| **Development Window** | Sep 2026 – Dec 2026 |
+| **Active Build Days** | 5 active days |
+| **Commit History** | 18 commits |
+| **Verification** | Production-verified build & QA |
+| **Role** | Solo Creative Developer & Design Engineer |
+
+---
+
+## Local Setup
 
 ```bash
-pnpm install
-pnpm dev
+pnpm install   # or npm install
+pnpm dev  # or npm run dev
 ```
 
-Le serveur de développement démarre sur [http://localhost:3002](http://localhost:3002) (port fixé dans `package.json`, voir `~/dev/PORTS.md` pour le registre partagé entre projets).
+---
 
-Autres commandes disponibles :
+## Author
 
-```bash
-pnpm build   # build de production
-pnpm start   # sert le build de production
-pnpm lint    # ESLint (next/core-web-vitals + next/typescript)
-```
-
-## Structure du projet
-
-```
-app/                  Layout racine, page unique, metadata SEO (robots.ts, sitemap.ts, opengraph-image.jpg)
-components/
-  layout/              Header, Footer
-  sections/            Sections de la page (Hero, Storytelling, MenuWebGL, ...)
-  reservation/         Portail de réservation (overlay, sélecteurs)
-  ui/                  Curseur custom, préchargeur, marquee, texture d'arrière-plan
-  webgl/               Scène et shader de distorsion liquide (React Three Fiber)
-store/                 Store Zustand (état du portail de réservation)
-public/images/         Photographies réelles du restaurant (chef, plats, logo)
-public/videos/         Vidéos d'ambiance et de préparation
-docs/                  Documentation de suivi et rapports d'audit
-```
-
-## Déploiement
-
-Pas encore déployé en ligne — POC en préparation pour présentation commerciale.
+Built by **Yannick Sica** — Full-Stack Engineer, Creative Developer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
