@@ -4,7 +4,7 @@
 
 ## Stack et décisions clés
 
-Next.js 14 (App Router) + TypeScript strict, Tailwind CSS, GSAP/ScrollTrigger pour le motion design, React Three Fiber/Three.js pour le shader de distorsion liquide WebGL, Lenis pour le scroll fluide, Zustand pour l'état global. Aucun backend, aucune base de données - décision assumée pour ce stade : le projet est un POC de présentation commerciale (cold pitch), pas une plateforme de réservation opérationnelle. Type de projet : vitrine premium (autorise l'exception "effet waouh" de `30-web-design-workflow.md` sur le budget de chargement réseau, la fluidité une fois chargé reste non négociable).
+Next.js 15 (App Router) + React 19 + TypeScript strict, Tailwind CSS, GSAP/ScrollTrigger pour le motion design, React Three Fiber/Three.js pour le shader de distorsion liquide WebGL, Lenis pour le scroll fluide, Zustand pour l'état global. Aucun backend, aucune base de données - décision assumée pour ce stade : le projet est un POC de présentation commerciale (cold pitch), pas une plateforme de réservation opérationnelle. Type de projet : vitrine premium (autorise l'exception "effet waouh" de `30-web-design-workflow.md` sur le budget de chargement réseau, la fluidité une fois chargé reste non négociable).
 
 ## État actuel
 
@@ -26,7 +26,7 @@ Rien d'activement en chantier au moment de cette mise à jour - le pass d'intég
 
 ## Bloquant / en attente d'une décision utilisateur
 
-- **Next.js reste en 14.2.35**, qui porte 2 CVE critiques (RCE non authentifiée) sans correctif disponible hors branche 15.x - la mise à jour a été explicitement écartée de ce cycle sur consigne directe ; à traiter avant toute mise en production réelle (voir `docs/AUDIT-2026-09-22.md` section 1.4).
+- **Next.js 15.5.29 + React 19 (2026-12-06)** : la montée en Next 15 du 2026-12-05 cassait le site en production (React Three Fiber 8 exige React 18, Next 15 embarque React 19 : erreur `ReactCurrentBatchConfig`, page blanche « Application error »). Corrigé en local avec React 19, React Three Fiber 9 et drei 10 ; build, lint, types et carte WebGL vérifiés. **À redéployer** : la version en ligne reste cassée tant que ce commit n'est pas poussé.
 - **Le formulaire de réservation reste factice** : aucune donnée n'est transmise nulle part (comportement volontaire pour ce POC, interdiction explicite d'y brancher un backend pour ce cycle).
 - **La photo du plat "La Sphère Cacao & Poivre Fumé" (dessert) reste un hotlink Unsplash** - aucune photo réelle de dessert n'a été fournie parmi les assets clients disponibles ; les 4 autres plats de `MenuWebGL.tsx` utilisent désormais de vraies photos de la maison.
 - **2 des 3 cartes de trilogies de `FeaturedMenu.tsx` restent sur des hotlinks Unsplash** ("Le Potager Magnifié", "Racines & Héritage" - sans personnes visibles, donc pas concernées par le correctif de représentation) - les 4 photos de plats fournies ont toutes été affectées à `MenuWebGL.tsx` ; les réutiliser ici aurait créé une duplication visible de la même photo à deux endroits différents de la même page. Nécessite des photos supplémentaires du client.
